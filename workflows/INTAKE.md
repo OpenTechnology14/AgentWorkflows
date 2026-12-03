@@ -14,3 +14,6 @@
 - Preserve the exact answer and one plain consequence. A clear answer updates scope, acceptance and the next prompt; routine technical steps need no repeated approval. Silence and elapsed time answer nothing.
 - Update source backlink, canonical parent, registry/queue and evidence together when authorized by the project's SOP. An approval-preview sweep prepares corrections rather than silently approving or closing work.
 - Generate the next complete prompt using workflows/PROMPT_TRANSLATION.md. Held work keeps its existing trigger; do not generate prohibited planning work to fill a queue.
+
+
+Resolve area, bounded scope, project assignment and per-task override during planning using [model routing](MODEL_ROUTING.md#work-area-assignment-and-execution-record); persist proposed/unconfigured status explicitly. The agent fills the record, not the owner.
