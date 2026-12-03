@@ -15,3 +15,7 @@
 - Actual authority, holds and genuine pending choice:
 - Disposition: evidence / duplicate / existing slice / parent refresh / new proposal / held.
 - Next concrete prompt stage/version/path and delivery state:
+
+## Scoped model assignment (agent-filled)
+
+Area and bounded scope; assignment source/revision/status; project default and per-task override/authority; effective provider instance/model/options; capability/availability evidence and checked date; reviewer/checks; escalation and allowed substitution boundary. Carry the same fields into each next prompt. Record actual returned binding separately and reconcile it before dependent execution. See [routing contract](../workflows/MODEL_ROUTING.md#work-area-assignment-and-execution-record).

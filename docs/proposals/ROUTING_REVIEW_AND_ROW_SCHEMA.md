@@ -50,3 +50,7 @@ default the owner can change.
 Projects pinning this library refresh their source hashes after merge. Rollback: revert the change and rebuild. This
 change doesn't depend on the open work-types/entry-gate PR, but it is written to fit it: the schema extends the row
 rather than redefining Kinds.
+
+## Scoped assignment reporting extension — 2026-12-02
+
+Owner-directed documentation correction: extend the existing fit/drive/review contract with work-area assignment reporting and intended/actual dispatch reconciliation. No universal model mapping, provider activation, product approval or automatic dispatch. Implementation is documentation/package only; independent host acceptance remains unrun.

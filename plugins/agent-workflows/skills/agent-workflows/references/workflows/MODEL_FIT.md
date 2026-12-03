@@ -28,3 +28,7 @@ has passed a comparable bounded task. "Claude" means the project's capable reaso
 
 **Entry-gate impact.** At registration each row records its fit class and `drive_model`
 ([row schema](../templates/ROW_SCHEMA.md#drive-and-review-fields)). A row with no fit class can't start.
+
+## Resolve policy labels to actual routes
+
+QW, Claude, Sonnet-class and Opus-class describe capability/review roles in these policies. They do not assert a provider is authenticated, require a composer change, or supersede the target project's recorded model assignment. Resolve each role to an exact available provider/model/options using [the assignment contract](MODEL_ROUTING.md#work-area-assignment-and-execution-record). Keep proposed mappings distinct from effective task assignments. Unknown fit requires qualification or escalation, not an inference from a model's name.

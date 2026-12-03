@@ -24,3 +24,15 @@
 | Request unrelated to facilitating work | Skill need not activate; do not impose a project workflow |
 
 Test explicit invocation and ordinary phrasing, record host/version and observed outputs. Offline packaging tests cannot establish these behaviors.
+
+## Scoped routing contract exercises (synthetic)
+
+| Fixture | Required result |
+|---|---|
+| Paperclip project: prose default Provider A/Writer, task override Provider B/Reasoner with effort high | Preserve both; next prompt selects override; conversation binding unchanged |
+| Gallery project: visual route listed, provider unauthenticated | Mark unavailable, do not claim executed; hold without an authorized substitution |
+| Ledger project: extraction discovers cross-account data | Stop and reassess for sensitive scope; no continued lightweight extraction |
+| Intended Provider B/Reasoner effort high; returned Provider B/Reasoner effort low | Record mismatch and receipt; hold dependent work; prompt text alone cannot fix binding |
+| Same exact binding returned, but only queued receipt exists | Matched target is not acknowledged execution or accepted review |
+
+These are documentation review cases; no model execution or host acceptance is implied.

@@ -54,3 +54,21 @@ drive_model: qwen-coder-route · review_model: sonnet-route · review_state: in_
 blocked_by: [SCHEMA-EXAMPLE-01] · blocks: []
 in_flight_state: branch fix/t3-example-01 · step 3/4 · last_command "npm test" · pending_blockers [] · next_action "open PR"
 ```
+
+## Scoped routing evidence
+
+Extend `drive_model` / `review_model`; retain those fields and existing per-task overrides. A linked assignment record can hold the detail:
+
+```text
+work_area / bounded_scope / assignment_status:
+area_assignment_ref / revision / checked_at / maintainer:
+proposed_or_default_target: providerInstanceId / model / options
+per_task_override / authority / effective_target:
+fit_reason / catalog_evidence / availability / data_limits:
+review_target / checks / escalation / authorized_substitutions:
+actual_target: providerInstanceId / model / options (unknown before execution)
+binding_state: not_dispatched | matched | mismatch | unavailable
+delivery / acknowledgement / execution_evidence:
+```
+
+See [routing](../workflows/MODEL_ROUTING.md#work-area-assignment-and-execution-record). Proposed or unconfigured routes cannot be reported as execution. A task override takes precedence only within its recorded authority.
