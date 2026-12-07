@@ -6,6 +6,9 @@
 |---|---|---|---|---|
 | AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief; public instructions/packages only | Codex gpt-6.1-sol (high) / parent independent Codex review, not started | Reviewable public PR and supplied-fixture forward test |
 
+Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
+base `main`; self-reviewed, independent review/forward-test pending, merge held.
+
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
 This record links the existing [public-library contract](PUBLIC_LIBRARY.md) and the
@@ -100,6 +103,6 @@ report. Check decisions against the raw supplied evidence and report actual outp
 Do not mark model behavior, live UI, human research, MCP integration, Stream capture,
 playback/Library, publishing or downstream adoption accepted from the offline tests.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; step 3/3; last action: offline
-validation and self-review; blockers: independent parent review/forward-test before
-acceptance; next: open the public PR, return exact head/check state and keep merge held.
+Checkpoint: branch `codex/app-user-testing-workflow`; step 3/3; last action: opened and
+linked public PR #9 after offline validation and self-review; blockers: independent parent
+review/forward-test before acceptance; next: return exact head/check state and keep merge held.
