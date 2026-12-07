@@ -149,7 +149,20 @@
       ],
       "limitations": [
         "Conflicting timing outcomes in supplied evidence; no blanket persistence proof."
-      ]
+      ],
+      "evidence_links": [
+        {
+          "attempt_id": "A1",
+          "relation": "contradicts",
+          "rationale": "Immediate reload lost the saved card despite the persistence promise."
+        },
+        {
+          "attempt_id": "A2",
+          "relation": "supports",
+          "rationale": "Delayed reload retained the card; this supports only the delayed condition."
+        }
+      ],
+      "qualification": null
     },
     {
       "id": "C2",
@@ -161,7 +174,15 @@
       ],
       "limitations": [
         "One fictional web-edition observation, not live capability proof."
-      ]
+      ],
+      "evidence_links": [
+        {
+          "attempt_id": "A3",
+          "relation": "contradicts",
+          "rationale": "Offline export yielded no file despite the offline capability claim."
+        }
+      ],
+      "qualification": null
     }
   ],
   "routes": [

@@ -1,13 +1,14 @@
 # AW001 — reusable app-user-testing slice
 
-> **State:** Public implementation ready for independent review · **Date:** 2026-12-06
+> **State:** R1 corrections prepared; fresh exact-head review required · **Date:** 2026-12-06
 
 | Parent / slice | Kind | Authority | Driver / reviewer | Next checkpoint |
 |---|---|---|---|---|
-| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief; public instructions/packages only | Codex gpt-6.1-sol (high) / parent independent Codex review, not started | Reviewable public PR and supplied-fixture forward test |
+| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief; public instructions/packages only | Codex gpt-6.1-sol (high) / independent R1 changes requested on `7eb6ea2` | Correct F1/F2/F3, validate, return new exact head for independent review |
 
 Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
-base `main`; self-reviewed, independent review/forward-test pending, merge held.
+base `main`; independent R1 requested changes, supplied-evidence exercise recorded below,
+fresh exact-head review pending, merge held.
 
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
@@ -19,10 +20,12 @@ created here. Registration does not approve implementation beyond the owner's br
 ## Outcome, scope and authority
 
 Give an assistant a reusable procedure and report template for evidence-backed app task
-attempts, marketing claim checks and prioritized routing into existing queues. A local
-Agent Reporting MCP and its agent-reporting skill may consume this contract through their
-existing adapter. Content Creator consumes approved marketing work and owns recording and
-media. Target apps own authentication, test data and approvals.
+attempts, marketing claim checks and prioritized routing into existing queues. A facilitator
+discovers actual Agent Reporting MCP/agent-reporting tools and maps observed evidence into
+their published typed input schemas and canonical queues, leaving unsupported fields
+prepared. No existing converter or automatic consumption/export of the optional
+consolidated version-1 JSON is established. Content Creator consumes approved marketing
+work and owns recording and media. Target apps own authentication, test data and approvals.
 
 Only generic public instructions, blank templates, synthetic fixtures, offline validators,
 tests and generated packages are in scope. No actual UI testing, private runtime edits,
@@ -39,7 +42,7 @@ proposal-origin/promotion links independent from strategic/technical classificat
 | Injection | Change and contract | Verification / rollback |
 |---|---|---|
 | `workflows/APP_USER_TESTING.md` | Bounded personas, actual attempts, claims, routing, feedback and integration ownership | Source review, supplied-evidence scenarios; revert with references |
-| `templates/APP_USER_TESTING.md` | Agent-filled report and structured interchange fields | Positive/negative offline contract tests; preserve target history |
+| `templates/APP_USER_TESTING.md` | Agent-filled report and optional offline JSON fields | Positive/negative offline contract tests; preserve target history |
 | `packaging/ENTRYPOINT.md`, manifest and indexes | Discover procedure through existing skill, no new launcher | Build/package smoke tests; regenerate on rollback |
 | `scripts/app_testing_contract.py`, `scripts/verify.py`, `tests/` | Validate report integrity using synthetic supplied evidence, no live execution | Unit failure paths and package parity; remove together on rollback |
 
@@ -103,6 +106,34 @@ report. Check decisions against the raw supplied evidence and report actual outp
 Do not mark model behavior, live UI, human research, MCP integration, Stream capture,
 playback/Library, publishing or downstream adoption accepted from the offline tests.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; step 3/3; last action: opened and
-linked public PR #9 after offline validation and self-review; blockers: independent parent
-review/forward-test before acceptance; next: return exact head/check state and keep merge held.
+## Independent R1 and correction response
+
+Independent R1 requested changes on exact head
+`7eb6ea2f13fa7be419db5aa9fa7e6187f4495230`. Its three findings and bounded responses:
+
+| Finding | Correction | Regression evidence |
+|---|---|---|
+| F1 / P2: unqualified mixed support and PASS-only contradiction accepted | Require a declared relation/rationale for every selected claim attempt. A conclusive verdict needs matching directional evidence; mixed relations need explicit scope, counterevidence treatment and limitations. Task status alone does not determine direction. | Original repro shapes and updated-schema variants reject; qualified mixed support/scoped contradiction and a failed task supporting a loss claim remain valid. |
+| F2 / P2: independent reviewer metadata accepted without results | Every claimed independent reviewer needs an attributed returned task result. FAIL counts; honest BLOCKED/NOT RUN returns require limitations and prove no completed UI task or live acceptance. Supplied/document evidence cannot masquerade as returned live coverage. | Exact empty-results repro and partial missing-reviewer coverage reject; all-failure and blocked/unrun returns remain valid; blocked-as-capability/live-acceptance checks reject. |
+| F3 / P2: existing-adapter consumption implication unsupported | Proposal, workflow, template and skill discovery now describe facilitator mapping into actual discovered typed schemas/canonical queues. Unsupported fields remain prepared; no consolidated-JSON converter or automatic runtime interchange is established. | Source review and generated-source/package parity; no runtime or converter added. |
+
+The optional pre-release version-1 JSON adds `evidence_links` and `qualification` to
+claims. Older reports need those explicit relations before validation; this is an offline
+contract correction within the unaccepted PR, not a deployed runtime API migration.
+The validator still cannot establish authentic runs, artifact truth, semantic correctness
+of a declared relation, omitted dissent, canonical source uniqueness or approval from
+free-text readiness. Source/approval review remains required.
+
+R1 also performed one blind packaged-skill analysis of supplied synthetic evidence. It
+retained conflicting timing results/dissent, canonical routing, promotion history,
+incomplete recording and approval boundaries. The frozen report's SHA-256 is
+`d8ace8a7f40cb25b67b136169fa6b6677fbc67842f26a554af4cf18033c52e08`.
+It remains reviewer-owned evidence; no new live app test, real agent cohort, human
+research or runtime integration was proved. Its scoped contradiction versus the expected
+fixture's unverified verdict is preserved as defensible interpretive variance, not erased
+or retrofitted to JSON. No new blind exercise was performed for this correction.
+
+Checkpoint: branch `codex/app-user-testing-workflow`; R1 F1/F2/F3 corrections prepared;
+next: final build/verification/tests, normal descendant commit and PR #9 push, then fresh
+independent review of the new exact SHA before acceptance. Keep merge/install/deployment
+held. The parent-corrected PR body and private runtime/reporting remain untouched.

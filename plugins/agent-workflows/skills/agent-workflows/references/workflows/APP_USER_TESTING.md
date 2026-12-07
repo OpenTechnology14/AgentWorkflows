@@ -48,7 +48,11 @@ pass other reviewers' conclusions into that initial context. Same model is accep
 three role paragraphs in one conversation are not three independent agents. Disclose
 shared context, unavailable identities or inability to launch independent runs, and call
 that a limited single review. Record actual returned bindings, not intended model names.
-Reuse the existing coordinator and one writer for report/queue updates.
+Claim independent live reviews only when every reviewer has returned an attributed task
+result. Metadata or planned tasks alone are not returned coverage. FAIL is valid coverage;
+BLOCKED/NOT RUN with the actual limitation is a returned review outcome but proves no
+completed UI task. Keep planned/unverified coverage separate. Reuse the existing
+coordinator and one writer for report/queue updates.
 
 ## Attempt tasks and observe
 
@@ -80,6 +84,14 @@ Mark supported, contradicted or unverified **within the tested build, edition an
 Do not generalize one successful task into a product-wide guarantee. Missing/old evidence
 leaves a claim unverified. A feature outline or roadmap proves a documented claim, not a
 shipped capability. Keep observed failure, suspected cause and proposed remedy distinct.
+
+For each selected attempt, explain whether its observation supports, contradicts, leaves
+inconclusive or falls outside the claim's scope. A task PASS/FAIL alone does not determine
+that relation: a successful negative test can contradict an overbroad marketing claim.
+Keep counterexamples linked. A conclusive verdict with mixed evidence needs explicit
+scope, treatment of the contrary/inconclusive evidence and limitations. Qualified support
+must not restate an unconditional promise. Narrative/source review still checks whether
+the declared relations and scope are truthful; the offline validator cannot infer them.
 
 Route the finding, preserving the existing [Kind](WORK_TYPES.md) vocabulary:
 
@@ -130,14 +142,17 @@ proposal is not approval of a marketing claim or upload. Retest cannot be inferr
 merged fix or edited draft; record NOT RUN until observed. Recheck stale build, content
 and approval revisions before continuing, without automatically retrying an old approval.
 
-The local **Agent Reporting MCP** and **agent-reporting skill** can expose this module
-through their existing discovery/adapter: read current status, prepare the report and
-derived view, propose canonical updates, persist only owned authorized fields, then read
-back IDs/revisions. Discover real tools; do not invent MCP methods or claim installation
-from this package. Unavailable/disconnected reporting leaves a prepared report and exact
-prerequisite, not a synchronization success. Runtime implementation and deployment remain
-outside this public instruction package. App-hosted T3 MCP storage, isolation and client
-authentication remain unresolved by this workflow.
+For the local **Agent Reporting MCP** and **agent-reporting skill**, the facilitator
+discovers actual tools and their published typed input schemas, then maps observed
+evidence into supported fields and canonical queues. Read current status, propose
+canonical updates, persist only owned authorized fields and read back IDs/revisions.
+Leave unsupported fields prepared. The optional consolidated version-1 JSON is an offline
+report contract; no existing converter or automatic consumption/export is established.
+Discover real tools; do not invent MCP methods or claim installation from this package.
+Unavailable/disconnected reporting leaves a prepared report and exact prerequisite, not
+a synchronization success. Runtime implementation and deployment remain outside this
+public instruction package. App-hosted T3 MCP storage, isolation and client authentication
+remain unresolved by this workflow.
 
 Return a brief outcome, routed priorities, coverage gaps and concrete next prompt. Keep
 completed reports, actual run IDs, recordings and account data in the target's private

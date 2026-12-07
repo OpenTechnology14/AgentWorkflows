@@ -17,6 +17,9 @@
 Suggest novice, experienced operator and critical marketing-claim reader. Adjust count
 with uncovered-risk rationale, finite run/task budget and stop condition. Zero runs is
 valid when blocked or doing document-only work; never manufacture a reviewer.
+For claimed independent live reviews, every reviewer needs an attributed returned task
+result. FAIL counts as observed coverage; BLOCKED/NOT RUN needs the actual limitation
+and proves no completed UI task. Reviewer metadata alone is planned/unverified coverage.
 
 | Reviewer ID | Persona | Actual run / model and options | Fresh-context reference and supplied sources | Real agent, document reviewer or fictional fixture | Limits |
 |---|---|---|---|---|---|
@@ -35,6 +38,10 @@ check and limitations. Screenshot/trace/mock evidence does not complete a record
 | Claim ID / exact source revision | Claim | Capability / attempt IDs | Supported, contradicted or unverified within scope | Limits |
 |---|---|---|---|---|
 | <ID/ref> | <exact wording> | <evidence> | <verdict> | <build/edition boundary> |
+
+Explain each selected attempt's relation to the claim, not just its task PASS/FAIL.
+Conclusive mixed evidence needs explicit scope, counterevidence treatment and limitations;
+retain the contrary observation even when qualified support is appropriate.
 
 Use canonical queues; this table is a derived view. Each row resolves to one source record.
 Deduplicate with linked provenance and retain dissent, including conflicting observations.
@@ -64,14 +71,18 @@ project proposal. Findings from supplied fixtures are illustrative routing only.
 - Material/change approval ref and revision; drafting versus production/publication authority:
 - Retest task/claim IDs, changed build/content ref, actual result or NOT RUN:
 - Content Creator Stream/Creator/Library handoff and remaining media checks:
-- Agent Reporting MCP/agent-reporting adapter status, owned report/view fields and readback:
+- Agent Reporting MCP/agent-reporting tool availability, supported report/view fields and readback:
+- Actual tool/schema discovery and mapping; unsupported report fields left prepared:
 - Remaining coverage, dissent, unknown cost, concrete next prompt and stop condition:
 
-## Optional structured interchange (version 1)
+## Optional offline JSON report (version 1)
 
 For offline consistency checks, supply a JSON report with the following fields. This is
 an evidence contract, not a runtime API or a substitute for narrative review. The source
 checkout's `scripts/app_testing_contract.py` validates it without launching agents/tools.
+No existing converter or automatic runtime consumption/export of this consolidated JSON
+is established. The facilitator maps evidence into discovered tools' published typed input
+schemas and canonical queues; unsupported fields remain prepared.
 The helper is not installed by the skill. Markdown-only reports follow the same evidence
 rules; the host does not need Python to use this workflow.
 
@@ -80,10 +91,10 @@ rules; the host does not need Python to use this workflow.
 | `schema_version`, `basis`, `live_acceptance` | `1`; `supplied_fixture`, `document_review` or `live_agent_attempts`; boolean, false except where separately accepted live with `acceptance_ref` |
 | `target` | `project_ref`, `build_ref`, `edition`, `environment`, `checked_at` strings |
 | `sources` | `walkthrough`, `feature_outline`, `marketing_assets` strings (explicit `unavailable: reason` allowed) |
-| `coverage` | `rationale`, `stop_condition` strings; nonnegative `max_runs`, `max_task_attempts` integers; `independent_reviews` boolean, true only for actual independent live agent runs |
+| `coverage` | `rationale`, `stop_condition` strings; nonnegative `max_runs`, `max_task_attempts` integers; `independent_reviews` boolean, true only for actual independent live agent runs with attributed returned task results for every reviewer, including honest blocked/unrun outcomes |
 | `reviewers[]` | Unique `id`, `persona`, `run_ref`, `model`, `context_ref`; `model_options` object; `fresh_context` boolean; `context_sources[]`, `limitations[]` |
 | `attempts[]` | Unique `id`, `reviewer_id` or null when no reviewer; `task`, `initial_state`, `action`, `expected`, `observed`; `status` PASS/FAIL/BLOCKED/NOT RUN; `evidence_type` live_ui/document/supplied_fixture/none; `evidence_refs[]`, `limitations[]` |
-| `claims[]` | Unique `id`, `text`, `source_ref`; `verdict` supported/contradicted/unverified; `attempt_ids[]`, `limitations[]` |
+| `claims[]` | Unique `id`, `text`, `source_ref`; `verdict` supported/contradicted/unverified; `attempt_ids[]`, `limitations[]`; `evidence_links[]` with exactly one `{attempt_id, relation, rationale}` per selected attempt; `relation` supports/contradicts/inconclusive/outside_scope; `qualification` null or `{scope, counterevidence}` |
 | `routes[]` | Unique `id`; `source_id`, `source_ref`, `source_revision`, `kind`, `finding_route` content_gap/usability_defect/idea/proposal_change; `destination_ref`, `readiness`, `owner_decision_needed` boolean; `attempt_ids[]`, `provenance_refs[]`, `dissent_refs[]`; `duplicate_of` or null; `next_prompt` |
 | Each route's `priority` | Strings `impact`, `repeatability`, `claim_severity`, `reach`, `dependencies`, `confidence`, `effort`, `cost`; unknown allowed with what settles it |
 | Each route's `origin` | `idea` null or `{source_id, stage, history_refs[]}`; `proposal` null or `{source_id, canonical_ref, history_refs[]}`; `classification` strategic/technical/both/unclassified |
@@ -91,6 +102,13 @@ rules; the host does not need Python to use this workflow.
 | `recording` | `requested` boolean; `status` NOT REQUESTED/INCOMPLETE/COMPLETE; `stream_start_ref`, `finalized_asset_ref`, `library_ref` null or string; `playback_verified` boolean; `limitations[]` |
 | `handoff` | `reporting_state` prepared/persisted/unavailable; `readback_ref` null or string; `publication_authorized` boolean; `approval_ref` null or string; `retest_status` PASS/FAIL/BLOCKED/NOT RUN; `retest_ref` null or string; `next_prompt` |
 
-The validator checks evidence integrity and references, not whether a referenced artifact
+Directional links require observed results; BLOCKED/NOT RUN cannot support or contradict
+a claim. Task status does not set claim direction. A conclusive verdict needs matching
+directional evidence; mixed relations also require qualification and nonempty limitations.
+For example, keep an immediate-reload failure linked as counterevidence when supporting
+only the delayed-reload condition. State why the limited condition does not verify the
+original unconditional claim. A blocked review outcome cannot establish live acceptance.
+
+The validator checks declared evidence integrity and references, not whether a referenced artifact
 exists or proves a claim. Live recording completion still requires human/agent inspection
 of actual Stream, playback and Library evidence. Supplied fixture refs never prove it.

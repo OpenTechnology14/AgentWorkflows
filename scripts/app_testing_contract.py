@@ -92,8 +92,8 @@ def validate_report(report, kinds):
     attempts, attempt_ids = rows('attempts')
     check(len(attempts) <= coverage['max_task_attempts'], 'coverage: task-attempt budget exceeded')
     evidenced = set()
-    supported = set()
     live_passes = set()
+    returned_reviewers = set()
     for attempt in attempts:
         fields(attempt, 'task initial_state action expected observed', 'attempt')
         reviewer_id = attempt.get('reviewer_id')
@@ -113,15 +113,23 @@ def validate_report(report, kinds):
         if evidence_type == 'live_ui':
             check(basis == 'live_agent_attempts' and attempt.get('reviewer_id') in reviewer_ids,
                   'live UI evidence needs an actual reviewer')
+            check(bool(refs), 'live UI evidence needs an observation reference, including partial/blocked results')
         if status in ('PASS', 'FAIL'):
             check(bool(refs) and evidence_type != 'none', 'attempt: result needs observed evidence')
             evidenced.add(attempt['id'])
             if status == 'PASS':
-                supported.add(attempt['id'])
                 if evidence_type == 'live_ui':
                     live_passes.add(attempt['id'])
         else:
             check(bool(limitations), 'attempt: blocked/unrun needs a limitation')
+        if coverage['independent_reviews']:
+            check(evidence_type in ('live_ui', 'none'),
+                  'coverage: supplied/document evidence is not a returned live task result')
+            check(reviewer_id is not None, 'coverage: independent task result needs reviewer attribution')
+            returned_reviewers.add(reviewer_id)
+    if coverage['independent_reviews']:
+        check(returned_reviewers == reviewer_ids,
+              'coverage: every independent reviewer needs an attributed task result, including blocked/unrun')
     if report['live_acceptance']:
         text(report.get('acceptance_ref'), 'live_acceptance.acceptance_ref')
         check(bool(live_passes), 'live_acceptance: no live UI pass')
@@ -133,10 +141,33 @@ def validate_report(report, kinds):
         check(verdict in ('supported', 'contradicted', 'unverified'), 'claim.verdict: invalid')
         refs = references(claim.get('attempt_ids'), attempt_ids, 'claim.attempt_ids')
         limitations = texts(claim.get('limitations'), 'claim.limitations')
-        if verdict == 'supported':
-            check(bool(set(refs) & supported), 'claim: support needs a passing evidenced attempt')
-        elif verdict == 'contradicted':
-            check(bool(set(refs) & evidenced), 'claim: contradiction needs observed evidence')
+        links = claim.get('evidence_links')
+        check(isinstance(links, list), 'claim.evidence_links: declare each attempt\'s relation to the claim')
+        linked = set()
+        relations = set()
+        for link in links:
+            fields(link, 'attempt_id relation rationale', 'claim.evidence_link')
+            attempt_id = link['attempt_id']
+            check(attempt_id in refs and attempt_id not in linked,
+                  'claim.evidence_links: unknown or duplicate selected attempt')
+            linked.add(attempt_id)
+            relation = link['relation']
+            check(relation in ('supports', 'contradicts', 'inconclusive', 'outside_scope'),
+                  'claim.evidence_link.relation: invalid')
+            if relation in ('supports', 'contradicts'):
+                check(attempt_id in evidenced, 'claim: directional evidence needs an observed task result')
+            relations.add(relation)
+        check(linked == set(refs), 'claim.evidence_links: explain every selected attempt')
+        qualification = claim.get('qualification')
+        if qualification is not None:
+            fields(qualification, 'scope counterevidence', 'claim.qualification')
+            check(bool(limitations), 'claim: qualification needs explicit limitations')
+        if verdict in ('supported', 'contradicted'):
+            direction = 'supports' if verdict == 'supported' else 'contradicts'
+            check(direction in relations, 'claim: verdict needs matching directional evidence')
+            if relations - {direction}:
+                check(qualification is not None and bool(limitations),
+                      'claim: mixed evidence needs explicit scope, counterevidence treatment and limitations')
         else:
             check(bool(limitations), 'claim: unverified needs a limitation')
 

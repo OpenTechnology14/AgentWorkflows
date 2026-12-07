@@ -95,14 +95,140 @@ class AppUserTestingTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.validate()
 
-    def test_supported_claim_needs_passing_evidence_not_unrun_or_failed_task(self):
+    def test_supported_claim_needs_matching_directional_evidence(self):
         claim = self.report['claims'][0]
         claim.update(verdict='supported', attempt_ids=['A2'])
+        links = deepcopy(claim['evidence_links'])
+        claim['evidence_links'] = [links[1]]
         self.validate()
-        for attempt_id in ('A1', 'A4'):
-            with self.subTest(attempt=attempt_id):
+        for attempt_id, relation in (('A1', 'contradicts'), ('A4', 'inconclusive')):
+            with self.subTest(attempt=attempt_id, relation=relation):
                 claim['attempt_ids'] = [attempt_id]
-                with self.assertRaisesRegex(ValueError, 'passing evidenced attempt'):
+                claim['evidence_links'] = [dict(attempt_id=attempt_id, relation=relation,
+                                               rationale='This result does not support the save promise.')]
+                with self.assertRaisesRegex(ValueError, 'matching directional evidence'):
+                    self.validate()
+
+    def test_r1_exact_claim_repros_and_updated_contract_variants_are_rejected(self):
+        # Reproduce R1's original inputs without new fields, and with explicit links
+        # retained, so rejection cannot depend solely on the schema extension.
+        for legacy in (True, False):
+            for case in ('mixed_evidence_supported', 'pass_only_contradicted'):
+                with self.subTest(legacy=legacy, case=case):
+                    self.setUp()
+                    claim = self.report['claims'][0]
+                    claim.update(verdict='supported', limitations=[])
+                    if case == 'pass_only_contradicted':
+                        claim.update(verdict='contradicted', attempt_ids=['A2'])
+                        claim['evidence_links'] = [claim['evidence_links'][1]]
+                    if legacy:
+                        for row in self.report['claims']:
+                            row.pop('evidence_links')
+                            row.pop('qualification')
+                    message = ('declare each attempt' if legacy else
+                               'mixed evidence' if case == 'mixed_evidence_supported' else
+                               'matching directional evidence')
+                    with self.assertRaisesRegex(ValueError, message):
+                        self.validate()
+
+    def test_mixed_evidence_allows_qualified_support_or_scoped_contradiction(self):
+        claim = self.report['claims'][0]
+        for verdict, scope, treatment in (
+            ('supported', 'Only the delayed-reload condition.',
+             'A1 failed immediate reload; delayed support does not verify the unconditional promise.'),
+            ('contradicted', 'Unconditional guarantee refuted by immediate reload.',
+             'A2 succeeded after waiting; this does not imply every save fails.'),
+        ):
+            with self.subTest(verdict=verdict):
+                claim.update(verdict=verdict, qualification=dict(scope=scope, counterevidence=treatment))
+                self.validate()
+        valid = deepcopy(claim)
+        for field in ('scope', 'counterevidence', 'limitations'):
+            with self.subTest(missing=field):
+                self.report['claims'][0] = deepcopy(valid)
+                claim = self.report['claims'][0]
+                if field == 'limitations':
+                    claim[field] = []
+                else:
+                    claim['qualification'][field] = ''
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_task_status_does_not_determine_claim_direction(self):
+        claim = self.report['claims'][0]
+        claim.update(text='Immediate reload can lose a card.', verdict='supported', attempt_ids=['A1'],
+                     evidence_links=[dict(attempt_id='A1', relation='supports',
+                                          rationale='The failed persistence task observed that loss.')])
+        self.validate()
+        claim.update(text='No saved card survives any reload.', verdict='contradicted', attempt_ids=['A2'],
+                     evidence_links=[dict(attempt_id='A2', relation='contradicts',
+                                          rationale='The passing delayed-reload task is a counterexample.')])
+        self.validate()
+
+    def test_claim_links_must_explain_every_selected_attempt_once(self):
+        original = deepcopy(self.report['claims'][0]['evidence_links'])
+        for links in (original[:1], original + [original[0]],
+                      [dict(original[0], rationale=''), original[1]],
+                      [dict(original[0], attempt_id='missing'), original[1]]):
+            with self.subTest(links=links):
+                self.report['claims'][0]['evidence_links'] = links
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_r1_independent_metadata_without_returned_results_is_rejected(self):
+        self.live_report()
+        self.report.update(attempts=[], claims=[], routes=[])
+        with self.assertRaisesRegex(ValueError, 'every independent reviewer needs an attributed task result'):
+            self.validate()
+
+    def test_each_independent_reviewer_needs_returned_coverage(self):
+        self.live_report()
+        self.report.update(claims=[], routes=[])
+        self.report['attempts'] = [a for a in self.report['attempts'] if a['reviewer_id'] != 'critic']
+        with self.assertRaisesRegex(ValueError, 'every independent reviewer'):
+            self.validate()
+
+    def test_failed_live_tasks_are_valid_independent_coverage(self):
+        self.live_report()
+        self.report.update(claims=[], routes=[])
+        self.report['attempts'] = self.report['attempts'][:3]
+        for attempt in self.report['attempts']:
+            attempt.update(status='FAIL', observed='Attempted UI task did not reach its expected result.')
+        self.validate()
+
+    def test_blocked_or_unrun_returns_are_honest_coverage_not_live_acceptance(self):
+        self.live_report()
+        self.report.update(claims=[], routes=[])
+        self.report['attempts'] = self.report['attempts'][:3]
+        for attempt, status in zip(self.report['attempts'], ('BLOCKED', 'NOT RUN', 'BLOCKED')):
+            attempt.update(status=status, evidence_type='none', evidence_refs=[],
+                           initial_state='Test environment unavailable.', action='No UI action attempted.',
+                           observed='Task not performed because the test environment was unavailable.',
+                           limitations=['Prerequisite unavailable; no completed UI task or capability proof.'])
+        self.validate()
+        original = deepcopy(self.report)
+        self.report.update(live_acceptance=True, acceptance_ref='test:assertion')
+        with self.assertRaisesRegex(ValueError, 'no live UI pass'):
+            self.validate()
+        self.report = deepcopy(original)
+        self.report['claims'] = [dict(id='test-claim', text='Task works.', source_ref='test:copy',
+                                     verdict='supported', attempt_ids=['A1'], limitations=[], qualification=None,
+                                     evidence_links=[dict(attempt_id='A1', relation='supports',
+                                                          rationale='Claimed from a blocked task.')])]
+        with self.assertRaisesRegex(ValueError, 'directional evidence needs an observed task result'):
+            self.validate()
+        self.report = deepcopy(original)
+        self.report['attempts'][0].update(evidence_type='live_ui')
+        with self.assertRaisesRegex(ValueError, 'observation reference'):
+            self.validate()
+
+    def test_document_or_fixture_results_cannot_masquerade_as_live_coverage(self):
+        for evidence_type in ('document', 'supplied_fixture'):
+            with self.subTest(evidence_type=evidence_type):
+                self.setUp()
+                self.live_report()
+                self.report['attempts'][0]['evidence_type'] = evidence_type
+                with self.assertRaisesRegex(ValueError, 'not a returned live task result'):
                     self.validate()
 
     def test_recording_completion_needs_stream_playback_and_library(self):
