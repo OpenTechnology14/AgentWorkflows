@@ -103,6 +103,7 @@ def validate_report(report, kinds):
         profiles = audience.get('personas')
         check(isinstance(profiles, list), 'audience_review.personas: expected list')
         canonical_refs = {}
+        canonical_ids = {}
         canonical_origins = {}
         for profile in profiles:
             fields(profile, 'source_id source_ref origin_review_ref', 'persona')
@@ -115,6 +116,8 @@ def validate_report(report, kinds):
             check(key not in persona_versions, 'persona: duplicate snapshot version')
             check(canonical_refs.setdefault(profile['source_id'], profile['source_ref']) == profile['source_ref'],
                   'persona: canonical source ref changed across versions')
+            check(canonical_ids.setdefault(profile['source_ref'], profile['source_id']) == profile['source_id'],
+                  'persona: canonical record ref aliases different source IDs')
             origin = (profile['origin_review_ref'], profile['origin_review_version'])
             check(canonical_origins.setdefault(profile['source_id'], origin) == origin,
                   'persona: first-review origin changed across versions')
@@ -165,13 +168,14 @@ def validate_report(report, kinds):
             profile = persona_versions.get((binding['source_id'], binding['version']))
             check(profile is not None and binding['source_ref'] == profile['source_ref'],
                   'reviewer: unknown saved persona source/version')
-            check(binding['source_id'] not in assigned_personas, 'reviewer: use different saved personas')
+            check(profile['source_ref'] not in assigned_personas,
+                  'reviewer: use different saved personas (canonical records, not versions or aliases)')
             fingerprint = tuple(profile['attributes'][name]['value'].strip().casefold() for name in attributes)
             check(fingerprint not in assigned_profiles, 'reviewer: relabelled clone is not a different profile')
             style = tuple(profile['attributes'][name]['value'].strip().casefold()
                           for name in ('personality', 'communication_style', 'review_style'))
             check(style not in assigned_styles, 'reviewer: different audience labels need distinct saved personalities')
-            assigned_personas.add(binding['source_id'])
+            assigned_personas.add(profile['source_ref'])
             assigned_profiles.add(fingerprint)
             assigned_styles.add(style)
             required_context = {audience['source_ref'], profile['source_ref'], *profile['source_context_refs']}

@@ -1,14 +1,14 @@
 # AW001 — reusable app-user-testing slice
 
-> **State:** Additive audience/persona correction authorized; fresh exact-head review required · **Date:** 2026-12-06
+> **State:** R3 canonical-persona identity repair authorized; fresh R4 exact-head review required · **Date:** 2026-12-06
 
 | Parent / slice | Kind | Authority | Driver / reviewer | Next checkpoint |
 |---|---|---|---|---|
-| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief and additive audience/persona correction; public instructions/packages only | Codex gpt-6.1-sol (high) / R2 passed `b9084f6`; new-head review pending | Save/reuse versioned audience personas before app testing; validate and return exact descendant |
+| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief, required audience/persona correction and R3 repair; public instructions/packages only | Codex gpt-6.1-sol (high) / R3 requested changes on `6048abb`; R4 pending | Reject canonical persona aliases, preserve version history and return exact descendant |
 
 Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
 base `main`; R1 requested changes and R2 accepted exact `b9084f6`, as recorded below.
-The additive correction needs fresh exact-head review; merge remains held.
+R3 requested a canonical identity repair on `6048abb`; R4 exact-head review and merge remain held.
 
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
@@ -162,8 +162,39 @@ tests. They cover source/version mismatch, missing context, distinct identities 
 personalities, hypothesis labels, ICP links, retest history and persistence assertions.
 The historical version-1 input/report and frozen R1/R2 artifacts remain unchanged.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; additive source/contract correction
-prepared; next: regenerate and run final validation, push a normal descendant on PR #9
-and return exact head for independent review.
-Keep merge/install/deployment held. Preserve prior frozen synthetic evidence and review
-results without applying their PASS verdict to the new head.
+## R3 identity finding and author response
+
+R3 requested changes on exact `6048abb854ad4932a827d9236b3bf77feaaa49cd`. Its 122-test,
+verifier/build PASS remains historical. Skill validation was BLOCKED before running by
+missing PyYAML in the reviewer's default Python, not by a source failure. Correction
+validation uses the existing local Python/PyYAML environment without installing anything.
+
+F1 / P2: two distinct IDs could name the same canonical persona record/ref and version
+with conflicting attributes, or different versions of that same record, and count as
+different saved profiles. This is internally conflicting provenance, not an external
+source-truth question. The author response enforces ID/ref identity in both directions
+and uses canonical record refs for reviewer distinctness. One identity/version has one
+snapshot; duplicate snapshots reject even when identical. Legitimate versions of one
+ID/ref retain origin/history but cannot become different reviewers' personas.
+
+Regression coverage includes the exact same-ref/same-version alias, changed-version and
+fabricated-live variants, aliases with identical versus conflicting attributes, conflicts
+within one identity/version, unassigned aliases, retained prior versions, and legitimate
+profile-qualified refs within a shared document. The original required audience-first
+workflow, R1 regressions and legacy-v1 compatibility remain in force. No runtime/API or
+private change is part of this repair; declared refs still need source review for truth.
+
+R3's known-input exercise stays NONBLIND synthetic evidence, not a live cohort or market
+study. Frozen prior reports/results are preserved. No new forward exercise is claimed.
+Creator's frozen consumer revision is not accepted or refreshed by this public repair.
+
+Correction validation: 127 repository tests passed, including five new R3 regression
+methods; all three original R3 repros reject through API and CLI for the canonical
+identity conflict. Build regenerated 58 outputs; verifier passed package parity, both
+synthetic report fixtures, public-content checks and 346 local links. Skill Creator
+validation passed in the existing Python/PyYAML environment; no install. Diff check passed.
+Historical v1/v2 fixture files are unchanged. These are author checks, not R4 acceptance.
+
+Checkpoint: branch `codex/app-user-testing-workflow`; R3 F1 correction validated; next:
+push a normal descendant to PR #9 and return exact head/hashes for fresh R4 review. Keep
+consumer acceptance, merge, installation, deployment and publishing held.

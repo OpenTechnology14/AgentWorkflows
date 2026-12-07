@@ -34,6 +34,13 @@ sources. Reconcile actual existing ICPs and audience/persona records first: reus
 canonical IDs, link related profiles, and explain an extension rather than inventing a
 duplicate profile or treating an unavailable search as proof that no profiles exist.
 
+Canonical persona identity is one stable source ID ↔ one profile-qualified record ref,
+across all versions. A shared document/collection URL alone is not separate profile
+identity: use explicit selectors such as `profiles#solo` and `profiles#operations` when
+records share a document. Reconcile aliases before reporting; another ID or changed
+attributes cannot turn the same record into a different persona. Each identity/version
+has one immutable snapshot. Retain versions as history, not extra audience diversity.
+
 Identify the target segments supported by those sources. Create and **save/version** the
 smallest useful set of reusable personas in the target's existing authorized records.
 Each persona records its canonical source ID/ref/version, first audience-review ref and

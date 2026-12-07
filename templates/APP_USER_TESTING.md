@@ -28,6 +28,12 @@ context, constraints/budget, decision criteria, expectations/frictions, personal
 communication style and review style. Attribute each field to evidence or a labelled
 hypothesis with its reason. Persona use does not approve a segment, proposal or claim.
 
+One canonical source ID maps to one profile-qualified `source_ref`, and the reverse holds
+across versions. Shared documents need record selectors/anchors in refs, not a different
+ID pointing to the same document record. A same-identity/version snapshot appears once;
+conflicting or identical duplicates reject. Multiple versions are retained history and
+cannot count as different assigned personas, even under aliases or changed attributes.
+
 ## Independent coverage and attempts
 
 Select different saved first-review persona versions with source context. Start with three

@@ -186,6 +186,73 @@ class AudiencePersonaTests(unittest.TestCase):
                                        rationale='Persona drafts prepared; no app review started.')
         self.validate()
 
+    def test_r3_same_canonical_ref_cannot_alias_different_ids(self):
+        baseline = deepcopy(self.report)
+        for number in (1, 2):
+            for identical in (False, True):
+                for live_shaped in (False, True):
+                    with self.subTest(version=number, identical=identical, live_shaped=live_shaped):
+                        self.report = deepcopy(baseline)
+                        profiles = self.report['audience_review']['personas']
+                        if identical:
+                            profiles[1] = dict(deepcopy(profiles[0]), source_id=profiles[1]['source_id'])
+                        profile = profiles[1]
+                        profile.update(source_ref=profiles[0]['source_ref'], version=number,
+                                       history_refs=[profiles[0]['source_ref']+'@v1'])
+                        if number == 2:
+                            profile['history_refs'].append(profile['source_ref']+'@v2')
+                            profile['change_note'] = 'Another version cannot create another identity.'
+                        self.report['reviewers'][1]['persona_ref'].update(source_ref=profile['source_ref'],
+                                                                        version=number)
+                        self.report['reviewers'][1]['context_sources'].extend(
+                            [profile['source_ref'], *profile['source_context_refs']])
+                        if live_shaped:
+                            # Fabricated validator input, not actual persistence/live evidence.
+                            self.report['basis'] = 'live_agent_attempts'
+                            self.report['coverage']['independent_reviews'] = True
+                            self.report['audience_review'].update(state='saved', readback_ref='test:readback')
+                            for attempt in self.report['attempts']:
+                                if attempt['evidence_type'] != 'none': attempt['evidence_type'] = 'live_ui'
+                        with self.assertRaisesRegex(ValueError, 'canonical record ref aliases different source IDs'):
+                            self.validate()
+
+    def test_r3_alias_conflicts_reject_even_without_reviewer_assignments(self):
+        profiles = self.report['audience_review']['personas']
+        profiles[1]['source_ref'] = profiles[0]['source_ref']
+        self.report.update(reviewers=[], attempts=[], claims=[], routes=[])
+        with self.assertRaisesRegex(ValueError, 'canonical record ref aliases different source IDs'):
+            self.validate()
+
+    def test_r3_one_identity_version_rejects_identical_or_conflicting_snapshots(self):
+        baseline = deepcopy(self.report)
+        for conflicting in (False, True):
+            with self.subTest(conflicting=conflicting):
+                self.report = deepcopy(baseline)
+                duplicate = deepcopy(self.report['audience_review']['personas'][0])
+                if conflicting:
+                    duplicate['attributes']['personality']['value'] = 'Conflicting snapshot of the same saved version.'
+                self.report['audience_review']['personas'].append(duplicate)
+                with self.assertRaisesRegex(ValueError, 'duplicate snapshot version'):
+                    self.validate()
+
+    def test_r3_retained_versions_are_history_not_different_reviewer_personas(self):
+        updated = self.add_second_version()
+        self.validate()  # Distinct saved profiles plus retained v1/v2 history are legitimate.
+        self.report['reviewers'][1]['persona_ref'] = {
+            name:updated[name] for name in ('source_id', 'source_ref', 'version')}
+        with self.assertRaisesRegex(ValueError, 'canonical records, not versions or aliases'):
+            self.validate()
+
+    def test_r3_shared_document_profiles_use_explicit_qualified_refs(self):
+        for profile, reviewer in zip(self.report['audience_review']['personas'], self.report['reviewers']):
+            ref = 'fixture:profiles#'+profile['source_id']
+            profile.update(source_ref=ref, history_refs=[ref+'@v1'])
+            reviewer['persona_ref']['source_ref'] = ref
+            reviewer['context_sources'].append(ref)
+        before = deepcopy(self.report)
+        self.validate()
+        self.assertEqual(self.report, before)
+
 
 if __name__ == '__main__':
     unittest.main()
