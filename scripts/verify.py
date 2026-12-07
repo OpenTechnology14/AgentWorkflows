@@ -5,9 +5,12 @@ import json
 import re
 import sys
 from build import ROOT, synchronize
+from app_testing_contract import canonical_kinds, validate_report
 
 def verify(root=ROOT):
     synchronize(root, check=True, include_dist=(root/'dist').exists())
+    for fixture in ('app_user_testing_supplied.json', 'app_user_testing_audience.json'):
+        validate_report(json.loads((root/'tests/fixtures'/fixture).read_text()), canonical_kinds(root))
     problems = []
     count = 0
     files = [p for p in root.rglob('*') if p.is_file() and not any(part in ('.git','dist','__pycache__') for part in p.relative_to(root).parts)]

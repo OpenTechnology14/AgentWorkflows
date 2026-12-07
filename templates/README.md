@@ -2,6 +2,7 @@
 
 Use only the template needed for the current stage. The owner provides insights and decisions; the agent fills technical details from available evidence. Live records belong in a private workspace.
 
+- [App-user-testing report](APP_USER_TESTING.md)
 - [Intake](INTAKE.md)
 - [Proposal](PROPOSAL.md)
 - [Bug](BUG.md)

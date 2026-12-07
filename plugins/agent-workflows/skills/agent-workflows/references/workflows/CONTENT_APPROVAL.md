@@ -5,6 +5,8 @@ application. Resolve its [content adapter](../templates/CONTENT_ADAPTER.md) and 
 coordinator first. This library supplies the procedure; the target owns live state and
 private reporting holds its current view. Do not create a second queue or account service.
 
+For app testing and capability evidence that feed marketing, use [app task testing](APP_USER_TESTING.md). Keep its task outcomes and claim limits linked to the content revision; a proposed copy correction is not publication permission.
+
 ## Connect the controls
 
 Read the adapter's resolved checkout, CLI/interpreter, channel configuration, private state,

@@ -2,6 +2,7 @@
 
 Read only the relevant stage; keep project rules authoritative.
 
+- [App task testing and marketing feedback](APP_USER_TESTING.md)
 - [Audits](AUDITS.md)
 - [Best practices](BEST_PRACTICES.md)
 - [Bugs](BUGS.md)

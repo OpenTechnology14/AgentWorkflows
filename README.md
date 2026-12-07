@@ -10,6 +10,7 @@ It is a library of plain-language procedures. Nothing here runs: there is no ser
 - **One intake, one list of Kinds:** idea, bug, simple change, proposal remainder, review finding, audit finding, housekeeping.
 - **An entry gate:** register the work, then start it ([work types](workflows/WORK_TYPES.md), [entry gate](workflows/ENTRY_GATE.md)).
 - **Routing and review rules.** Choose the model by fit, record which model drives and which one reviews, checkpoint long work, and hand off cleanly when a usage limit is hit.
+- **App-user-testing feedback.** Bounded task perspectives, claim checks and prioritized routing into existing queues ([workflow](workflows/APP_USER_TESTING.md), [report](templates/APP_USER_TESTING.md)). Supplied evidence remains distinct from live UI tests.
 - **Quality workflows** for proposals, design, implementation, verification, review and release, audits, bugs, security and data, documentation, and project logs. See the [workflow index](workflows/README.md).
 - **Templates** the assistant fills in for you: intake, proposal, bug, design, question, decision, review, generated prompt, project adapter, row schema, content controls and a starter set of project logs. See the [template index](templates/README.md).
 - **Direct project references and drift checks.** A small script records which library revision a project follows and reports when it has drifted ([how it works](docs/PROJECT_INTEGRATION.md)).
