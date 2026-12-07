@@ -25,9 +25,42 @@ commands, expose data or publish. The target owns authentication, test-data boun
 approval. Use its authorized disposable environment/data; do not infer production access
 or new credentials from a walkthrough. Sanitize private artifacts before reporting.
 
-## Choose bounded independent perspectives
+## First review: target audience and saved personalities
 
-Suggest three independently contextualized agents as a useful starting point:
+Before app testing, perform the initial audience/marketing review. Inspect the current
+marketing assets, walkthrough, feature outline, existing ideal customer profiles (ICPs),
+market-audience evidence and Marketing Crosswalk. Record exact refs/versions and missing
+sources. Reconcile actual existing ICPs and audience/persona records first: reuse their
+canonical IDs, link related profiles, and explain an extension rather than inventing a
+duplicate profile or treating an unavailable search as proof that no profiles exist.
+
+Identify the target segments supported by those sources. Create and **save/version** the
+smallest useful set of reusable personas in the target's existing authorized records.
+Each persona records its canonical source ID/ref/version, first audience-review ref and
+version, target segment, goals/jobs, experience/context, constraints/budget, decision
+criteria, expectations/frictions, personality, communication style and review style.
+Preserve source context, ICP links, history and the evidence or hypothesis basis of each
+attribute. Unsupported segments/traits are labelled hypotheses with the gap explained;
+they are not market research, customer testimony or owner-approved audience truth.
+Do not conduct new audience research without its own authorization.
+
+Verify persistence/readback before claiming personas saved. Missing tools leave a prepared
+audience review and persona drafts; do not launch later persona-based live tests as if
+those drafts had been saved. A supplied-fixture analysis may reference fictional saved
+records, explicitly labelled supplied evidence, without claiming real persistence.
+
+Later app/marketing reviews reuse **different saved first-review personas and exact
+versions**, including their source context, in fresh independent reviewer contexts.
+Personality affects goals, expectations and how feedback is communicated, never a
+predetermined positive/negative verdict. All reviewers use the same actual UI-evidence
+standards; preserve disagreement and contrary observations. Select three representative
+personas only when segment/coverage evidence justifies three; fewer or more need the
+bounded coverage rationale below. Three QA labels are not universal market segments.
+
+## Choose bounded independent reviewers
+
+Select saved audience personas first. These optional QA overlays can guide task emphasis;
+they do not create personalities or replace audience profiles:
 
 | Perspective | Context and task emphasis |
 |---|---|
@@ -43,7 +76,8 @@ endless swarm or repeated runs to manufacture agreement. Add a run only within a
 authorization and budget; quota stops with the exact error and a checkpoint, not a loop.
 
 Each real review has its own actual identity, run reference, exact model/options and fresh
-context record: provided source revisions, persona, task and permitted tools/data. Do not
+context record: saved persona source ID/ref/version, audience-review version, source
+context, task, optional QA overlay and permitted tools/data. Do not
 pass other reviewers' conclusions into that initial context. Same model is acceptable;
 three role paragraphs in one conversation are not three independent agents. Disclose
 shared context, unavailable identities or inability to launch independent runs, and call
@@ -136,6 +170,13 @@ evidence as history; do not overwrite a failure with a later pass. Routine fixes
 under existing agent authority. Consequential scope/content decisions follow the target's
 gate; do not turn every copy fix into a new permission request.
 
+Retests retain their original persona versions for comparison. Audience/persona changes
+create explicit new versions with reasons, source evidence and history; link old and new
+versions and distinguish changed-audience effects from changed-app effects. Never silently
+rewrite a saved personality, reassign an old run to a newer profile or erase dissent.
+Idea/proposal origin, stage, promotion links and approval remain independent of persona
+provenance and strategic/technical classification.
+
 Drafting is not publishing. Use [content approval](CONTENT_APPROVAL.md) for revision-bound
 concept/production review and the separate final media/publication gate. An approved
 proposal is not approval of a marketing claim or upload. Retest cannot be inferred from a
@@ -146,7 +187,7 @@ For the local **Agent Reporting MCP** and **agent-reporting skill**, the facilit
 discovers actual tools and their published typed input schemas, then maps observed
 evidence into supported fields and canonical queues. Read current status, propose
 canonical updates, persist only owned authorized fields and read back IDs/revisions.
-Leave unsupported fields prepared. The optional consolidated version-1 JSON is an offline
+Leave unsupported fields prepared. The optional consolidated JSON is an offline
 report contract; no existing converter or automatic consumption/export is established.
 Discover real tools; do not invent MCP methods or claim installation from this package.
 Unavailable/disconnected reporting leaves a prepared report and exact prerequisite, not

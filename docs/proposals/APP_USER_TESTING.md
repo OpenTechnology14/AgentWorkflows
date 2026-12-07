@@ -1,14 +1,14 @@
 # AW001 — reusable app-user-testing slice
 
-> **State:** R1 corrections prepared; fresh exact-head review required · **Date:** 2026-12-06
+> **State:** Additive audience/persona correction authorized; fresh exact-head review required · **Date:** 2026-12-06
 
 | Parent / slice | Kind | Authority | Driver / reviewer | Next checkpoint |
 |---|---|---|---|---|
-| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief; public instructions/packages only | Codex gpt-6.1-sol (high) / independent R1 changes requested on `7eb6ea2` | Correct F1/F2/F3, validate, return new exact head for independent review |
+| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief and additive audience/persona correction; public instructions/packages only | Codex gpt-6.1-sol (high) / R2 passed `b9084f6`; new-head review pending | Save/reuse versioned audience personas before app testing; validate and return exact descendant |
 
 Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
-base `main`; independent R1 requested changes, supplied-evidence exercise recorded below,
-fresh exact-head review pending, merge held.
+base `main`; R1 requested changes and R2 accepted exact `b9084f6`, as recorded below.
+The additive correction needs fresh exact-head review; merge remains held.
 
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
@@ -19,12 +19,13 @@ created here. Registration does not approve implementation beyond the owner's br
 
 ## Outcome, scope and authority
 
-Give an assistant a reusable procedure and report template for evidence-backed app task
-attempts, marketing claim checks and prioritized routing into existing queues. A facilitator
+Give an assistant an initial audience/marketing review that reconciles existing ICPs and
+saves versioned reusable personalities before evidence-backed app task attempts, marketing
+claim checks and prioritized routing into existing queues. A facilitator
 discovers actual Agent Reporting MCP/agent-reporting tools and maps observed evidence into
 their published typed input schemas and canonical queues, leaving unsupported fields
 prepared. No existing converter or automatic consumption/export of the optional
-consolidated version-1 JSON is established. Content Creator consumes approved marketing
+consolidated JSON is established. Content Creator consumes approved marketing
 work and owns recording and media. Target apps own authentication, test data and approvals.
 
 Only generic public instructions, blank templates, synthetic fixtures, offline validators,
@@ -79,7 +80,7 @@ remaining limitations. Current owner policy is OpenAI-only, normal route; fallba
 conditional and not needed. HF was considered but is outside the authorized route. Stop
 on quota with the exact error, no retry loop. Review approval never grants merge authority.
 
-## Implementation evidence and review brief
+## Initial implementation evidence and review brief (7eb6ea2)
 
 Package version 0.6.0 adds the workflow/report to the existing skill, plugin and chat pack.
 The offline validator checks reference integrity, evidence basis, run/task budgets,
@@ -133,7 +134,36 @@ research or runtime integration was proved. Its scoped contradiction versus the 
 fixture's unverified verdict is preserved as defensible interpretive variance, not erased
 or retrofitted to JSON. No new blind exercise was performed for this correction.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; R1 F1/F2/F3 corrections prepared;
-next: final build/verification/tests, normal descendant commit and PR #9 push, then fresh
-independent review of the new exact SHA before acceptance. Keep merge/install/deployment
-held. The parent-corrected PR body and private runtime/reporting remain untouched.
+## R2 acceptance and additive audience/persona correction
+
+Independent R2 passed exact `b9084f6718c91f58befee81601430b1c5a291b02`: all R1 findings
+resolved, 104 tests and 46 reviewer-owned probes passed, with build/verifier/skill checks.
+The R2 report SHA-256 is `15987b9c6b57bafef45e6b9bf28d144478e8bd6c248c15270f91ca6e80fb215d`.
+That is historical acceptance of that head only. R2's additional fixture exercise was
+explicitly nonblind; no live app/cohort/research/runtime proof or merge approval followed.
+The accepted commit remains in history and is retained by a local backup branch.
+
+Owner correction: different marketing reviewers have different personalities created in
+the first review of the target market audience. The initial audience/marketing review
+therefore precedes app testing: inspect marketing, walkthrough, feature outline, existing
+ICPs, market-audience evidence and Marketing Crosswalk; reconcile canonical profiles;
+save versioned reusable personas with source context. Segment/trait hypotheses remain
+labelled hypotheses, not research or owner approval. Later independent reviewers receive
+different saved persona versions; generic QA perspectives are optional overlays.
+
+This slice changes the app-testing workflow/template/entrypoint, optional offline report
+validation, synthetic fixtures/tests and generated packages. New audience-linked reports
+use offline schema version 2; version 1 remains legacy-compatible without invented persona
+provenance. Runtime schemas, tools, private skills and deployment stay parent-owned; no
+converter, adapter or private implementation is inferred or added here.
+
+The correction supplies 18 synthetic audience/persona cases alongside the original 104
+tests. They cover source/version mismatch, missing context, distinct identities and
+personalities, hypothesis labels, ICP links, retest history and persistence assertions.
+The historical version-1 input/report and frozen R1/R2 artifacts remain unchanged.
+
+Checkpoint: branch `codex/app-user-testing-workflow`; additive source/contract correction
+prepared; next: regenerate and run final validation, push a normal descendant on PR #9
+and return exact head for independent review.
+Keep merge/install/deployment held. Preserve prior frozen synthetic evidence and review
+results without applying their PASS verdict to the new head.

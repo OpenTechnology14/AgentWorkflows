@@ -52,9 +52,12 @@ def validate_report(report, kinds):
         check(set(refs) <= allowed, f'{label}: unknown attempt reference')
         return refs
 
+    def version(value, label):
+        check(type(value) is int and value > 0, f'{label}: expected positive integer version')
+
     obj(report, 'report')
-    check(type(report.get('schema_version')) is int and report['schema_version'] == 1,
-          'schema_version: expected 1')
+    schema = report.get('schema_version')
+    check(type(schema) is int and schema in (1, 2), 'schema_version: expected legacy 1 or audience-linked 2')
     basis = report.get('basis')
     check(basis in ('supplied_fixture', 'document_review', 'live_agent_attempts'), 'basis: invalid')
     flag(report.get('live_acceptance'), 'live_acceptance')
@@ -70,16 +73,112 @@ def validate_report(report, kinds):
     for name in ('max_runs', 'max_task_attempts'):
         check(type(coverage.get(name)) is int and coverage[name] >= 0, f'coverage.{name}: invalid budget')
 
+    persona_versions = {}
+    attributes = ('target_segment', 'goals_jobs', 'experience_context', 'constraints_budget',
+                  'decision_criteria', 'expectations_frictions', 'personality',
+                  'communication_style', 'review_style')
+    audience = None
+    if schema == 1:
+        check('audience_review' not in report, 'legacy report: audience linkage requires schema version 2')
+    else:
+        audience = report.get('audience_review')
+        fields(audience, 'source_id source_ref', 'audience_review')
+        version(audience.get('version'), 'audience_review.version')
+        state = audience.get('state')
+        check(state in ('prepared', 'saved', 'supplied'), 'audience_review.state: invalid')
+        if state == 'saved':
+            check(basis != 'supplied_fixture', 'fixture: cannot claim real persona persistence')
+            text(audience.get('readback_ref'), 'audience_review.readback_ref')
+        if state == 'supplied':
+            check(basis == 'supplied_fixture', 'audience_review: supplied personas are fixture evidence only')
+        fields(audience.get('input_refs'),
+               'marketing_assets walkthrough feature_outline existing_icps market_audience_evidence marketing_crosswalk',
+               'audience_review.input_refs')
+        reconciliation = audience.get('icp_reconciliation')
+        fields(reconciliation, 'rationale', 'audience_review.icp_reconciliation')
+        outcome = reconciliation.get('outcome')
+        check(outcome in ('reused', 'extended', 'none_found', 'unavailable'), 'icp_reconciliation.outcome: invalid')
+        icp_refs = texts(reconciliation.get('source_refs'), 'icp_reconciliation.source_refs',
+                         required=outcome in ('reused', 'extended'))
+        profiles = audience.get('personas')
+        check(isinstance(profiles, list), 'audience_review.personas: expected list')
+        canonical_refs = {}
+        canonical_origins = {}
+        for profile in profiles:
+            fields(profile, 'source_id source_ref origin_review_ref', 'persona')
+            version(profile.get('version'), 'persona.version')
+            version(profile.get('origin_review_version'), 'persona.origin_review_version')
+            check(profile['origin_review_ref'] == audience['source_ref'] and
+                  profile['origin_review_version'] <= audience['version'],
+                  'persona: preserve first audience-review provenance')
+            key = (profile['source_id'], profile['version'])
+            check(key not in persona_versions, 'persona: duplicate snapshot version')
+            check(canonical_refs.setdefault(profile['source_id'], profile['source_ref']) == profile['source_ref'],
+                  'persona: canonical source ref changed across versions')
+            origin = (profile['origin_review_ref'], profile['origin_review_version'])
+            check(canonical_origins.setdefault(profile['source_id'], origin) == origin,
+                  'persona: first-review origin changed across versions')
+            persona_versions[key] = profile
+            texts(profile.get('history_refs'), 'persona.history_refs', required=True)
+            if profile['version'] > 1:
+                text(profile.get('change_note'), 'persona.change_note')
+                check(len(profile['history_refs']) > 1, 'persona: retain prior version history')
+            context = texts(profile.get('source_context_refs'), 'persona.source_context_refs', required=True)
+            matched_icps = texts(profile.get('icp_source_refs'), 'persona.icp_source_refs')
+            check(set(matched_icps) <= set(icp_refs), 'persona: ICP links absent from reconciliation')
+            obj(profile.get('attributes'), 'persona.attributes')
+            for name in attributes:
+                attribute = profile['attributes'].get(name)
+                fields(attribute, 'value basis', f'persona.{name}')
+                check(attribute['basis'] in ('documented', 'hypothesis'),
+                      'persona: unsupported traits are hypotheses, not research or approval')
+                sources = texts(attribute.get('source_refs'), f'persona.{name}.source_refs',
+                                required=attribute['basis'] == 'documented')
+                check(set(sources) <= set(context), 'persona: attribute source missing from source context')
+                check((set(sources) & set(icp_refs)) <= set(matched_icps),
+                      'persona: preserve matched canonical ICP links')
+                if attribute['basis'] == 'hypothesis':
+                    text(attribute.get('hypothesis_note'), f'persona.{name}.hypothesis_note')
+        for (source_id, number), profile in persona_versions.items():
+            for (other_id, earlier), previous in persona_versions.items():
+                if source_id == other_id and earlier < number:
+                    check(set(previous['history_refs']) <= set(profile['history_refs']),
+                          'persona: later snapshot erased retained history')
+
     reviewers, reviewer_ids = rows('reviewers')
     check(len(reviewers) <= coverage['max_runs'], 'coverage: run budget exceeded')
     check(not coverage['independent_reviews'] or bool(reviewers), 'coverage: no independent reviews ran')
     run_refs, contexts = set(), set()
+    assigned_personas, assigned_profiles, assigned_styles = set(), set(), set()
     for reviewer in reviewers:
         fields(reviewer, 'persona run_ref model context_ref', 'reviewer')
         obj(reviewer.get('model_options'), 'reviewer.model_options')
         flag(reviewer.get('fresh_context'), 'reviewer.fresh_context')
         texts(reviewer.get('context_sources'), 'reviewer.context_sources', required=True)
         texts(reviewer.get('limitations'), 'reviewer.limitations')
+        if schema == 1:
+            check('persona_ref' not in reviewer, 'legacy report: persona assignment requires schema version 2')
+        else:
+            binding = reviewer.get('persona_ref')
+            fields(binding, 'source_id source_ref', 'reviewer.persona_ref')
+            version(binding.get('version'), 'reviewer.persona_ref.version')
+            profile = persona_versions.get((binding['source_id'], binding['version']))
+            check(profile is not None and binding['source_ref'] == profile['source_ref'],
+                  'reviewer: unknown saved persona source/version')
+            check(binding['source_id'] not in assigned_personas, 'reviewer: use different saved personas')
+            fingerprint = tuple(profile['attributes'][name]['value'].strip().casefold() for name in attributes)
+            check(fingerprint not in assigned_profiles, 'reviewer: relabelled clone is not a different profile')
+            style = tuple(profile['attributes'][name]['value'].strip().casefold()
+                          for name in ('personality', 'communication_style', 'review_style'))
+            check(style not in assigned_styles, 'reviewer: different audience labels need distinct saved personalities')
+            assigned_personas.add(binding['source_id'])
+            assigned_profiles.add(fingerprint)
+            assigned_styles.add(style)
+            required_context = {audience['source_ref'], profile['source_ref'], *profile['source_context_refs']}
+            check(required_context <= set(reviewer['context_sources']),
+                  'reviewer: saved persona and audience source context must be supplied')
+            if basis == 'live_agent_attempts':
+                check(audience['state'] == 'saved', 'reviewer: save/read back personas before live assignment')
         check(reviewer['run_ref'] not in run_refs, 'reviewer: reused run is not independent')
         if coverage['independent_reviews']:
             check(reviewer['context_ref'] not in contexts, 'reviewer: reused context is not independent')

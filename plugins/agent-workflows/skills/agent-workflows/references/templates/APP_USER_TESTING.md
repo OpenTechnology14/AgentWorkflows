@@ -12,16 +12,34 @@
 - Tasks/audience, selected claims, expected results, authorized test data and cleanup:
 - Actual tools/access and limitations; unavailable input and affected coverage:
 
+## Initial audience review and saved persona provenance
+
+- Audience/marketing review source ID/ref/version; first-review ref and history:
+- Marketing, walkthrough, feature outline, existing ICPs, market-audience evidence and
+  Marketing Crosswalk: exact refs/versions, unavailable inputs and resulting limits:
+- Existing ICP/persona reconciliation: canonical matches reused, justified extensions,
+  duplicate checks and unresolved source gaps:
+- Target segments and source evidence; hypotheses clearly separated from research/approval:
+- Saved persona snapshots and actual persistence/readback, or prepared-only drafts:
+
+For each reusable persona fill source ID/ref/version, first audience-review ref/version,
+ICP links, source context and history. Record target segment, goals/jobs, experience/
+context, constraints/budget, decision criteria, expectations/frictions, personality,
+communication style and review style. Attribute each field to evidence or a labelled
+hypothesis with its reason. Persona use does not approve a segment, proposal or claim.
+
 ## Independent coverage and attempts
 
-Suggest novice, experienced operator and critical marketing-claim reader. Adjust count
-with uncovered-risk rationale, finite run/task budget and stop condition. Zero runs is
-valid when blocked or doing document-only work; never manufacture a reviewer.
+Select different saved first-review persona versions with source context. Start with three
+only when representative segment coverage justifies it; record a bounded rationale for
+the actual count and gaps. Novice/operator/claim-reader are optional QA overlays, never
+personality substitutes. Zero runs is valid when blocked or doing document-only work.
+Fresh contexts share no peer conclusions or predetermined verdicts. Never manufacture a reviewer.
 For claimed independent live reviews, every reviewer needs an attributed returned task
 result. FAIL counts as observed coverage; BLOCKED/NOT RUN needs the actual limitation
 and proves no completed UI task. Reviewer metadata alone is planned/unverified coverage.
 
-| Reviewer ID | Persona | Actual run / model and options | Fresh-context reference and supplied sources | Real agent, document reviewer or fictional fixture | Limits |
+| Reviewer ID | Saved persona ID/ref/version and optional QA overlay | Actual run / model and options | Fresh-context reference and source context | Real agent, document reviewer or fictional fixture | Limits |
 |---|---|---|---|---|---|
 | <ID> | <perspective> | <actual binding or unavailable> | <initial task/context; no peer conclusions> | <basis> | <shared context, tool gaps> |
 
@@ -70,12 +88,13 @@ project proposal. Findings from supplied fixtures are illustrative routing only.
 - Canonical updates proposed/applied and exact readback evidence; missing access:
 - Material/change approval ref and revision; drafting versus production/publication authority:
 - Retest task/claim IDs, changed build/content ref, actual result or NOT RUN:
+- Retest persona/audience versions retained; explicit new versions and reasons for updates:
 - Content Creator Stream/Creator/Library handoff and remaining media checks:
 - Agent Reporting MCP/agent-reporting tool availability, supported report/view fields and readback:
 - Actual tool/schema discovery and mapping; unsupported report fields left prepared:
 - Remaining coverage, dissent, unknown cost, concrete next prompt and stop condition:
 
-## Optional offline JSON report (version 1)
+## Optional offline JSON report (versions 1 and 2)
 
 For offline consistency checks, supply a JSON report with the following fields. This is
 an evidence contract, not a runtime API or a substitute for narrative review. The source
@@ -86,13 +105,23 @@ schemas and canonical queues; unsupported fields remain prepared.
 The helper is not installed by the skill. Markdown-only reports follow the same evidence
 rules; the host does not need Python to use this workflow.
 
+Version 2 adds audience-review/persona provenance to the existing report. New audience-
+linked reports use it. Version 1 remains valid legacy evidence without audience linkage;
+do not invent profiles, infer audience coverage or silently upgrade old runs. A version-1
+report carrying the new fields is rejected so they cannot bypass version-2 validation.
+The report schema versions are unrelated to any runtime or plugin version.
+
 | Field | Shape / meaning |
 |---|---|
-| `schema_version`, `basis`, `live_acceptance` | `1`; `supplied_fixture`, `document_review` or `live_agent_attempts`; boolean, false except where separately accepted live with `acceptance_ref` |
+| `schema_version`, `basis`, `live_acceptance` | `1` (legacy) or `2` (audience-linked); `supplied_fixture`, `document_review` or `live_agent_attempts`; boolean, false except where separately accepted live with `acceptance_ref` |
 | `target` | `project_ref`, `build_ref`, `edition`, `environment`, `checked_at` strings |
 | `sources` | `walkthrough`, `feature_outline`, `marketing_assets` strings (explicit `unavailable: reason` allowed) |
 | `coverage` | `rationale`, `stop_condition` strings; nonnegative `max_runs`, `max_task_attempts` integers; `independent_reviews` boolean, true only for actual independent live agent runs with attributed returned task results for every reviewer, including honest blocked/unrun outcomes |
 | `reviewers[]` | Unique `id`, `persona`, `run_ref`, `model`, `context_ref`; `model_options` object; `fresh_context` boolean; `context_sources[]`, `limitations[]` |
+| Version-2 `audience_review` | `source_id`, `source_ref`, positive integer `version`; `state` prepared/saved/supplied; `readback_ref` required when saved; `input_refs` object with strings for marketing_assets/walkthrough/feature_outline/existing_icps/market_audience_evidence/marketing_crosswalk (explicit unavailable reasons allowed); `icp_reconciliation` object `{outcome, source_refs[], rationale}` with outcome reused/extended/none_found/unavailable; `personas[]` |
+| Each version-2 persona | `source_id`, `source_ref`, positive integer `version`, `origin_review_ref`, positive integer `origin_review_version`, `history_refs[]`, `source_context_refs[]`, `icp_source_refs[]`; `attributes` object described below. Versions above 1 need `change_note` and prior history. Keep immutable snapshots and first-review origin; more than one version of the same canonical profile may be retained. |
+| Persona `attributes` | Each of target_segment/goals_jobs/experience_context/constraints_budget/decision_criteria/expectations_frictions/personality/communication_style/review_style is `{value, basis, source_refs[], hypothesis_note}`. Value is nonempty text; basis documented/hypothesis. Documented needs source refs in the persona context; hypothesis needs a reason and is not verified research or approval. |
+| Version-2 reviewer assignment | `persona_ref` is `{source_id, source_ref, version}` matching a recorded snapshot. Different reviewers use different canonical profiles, not relabelled clones or identical personality/communication/review-style triples. Shared individual traits are allowed. `context_sources[]` includes the audience review, persona ref and its source context. Optional `qa_overlay` names task emphasis. Live reviewers require saved/read-back profiles; fixture assignments remain supplied evidence. |
 | `attempts[]` | Unique `id`, `reviewer_id` or null when no reviewer; `task`, `initial_state`, `action`, `expected`, `observed`; `status` PASS/FAIL/BLOCKED/NOT RUN; `evidence_type` live_ui/document/supplied_fixture/none; `evidence_refs[]`, `limitations[]` |
 | `claims[]` | Unique `id`, `text`, `source_ref`; `verdict` supported/contradicted/unverified; `attempt_ids[]`, `limitations[]`; `evidence_links[]` with exactly one `{attempt_id, relation, rationale}` per selected attempt; `relation` supports/contradicts/inconclusive/outside_scope; `qualification` null or `{scope, counterevidence}` |
 | `routes[]` | Unique `id`; `source_id`, `source_ref`, `source_revision`, `kind`, `finding_route` content_gap/usability_defect/idea/proposal_change; `destination_ref`, `readiness`, `owner_decision_needed` boolean; `attempt_ids[]`, `provenance_refs[]`, `dissent_refs[]`; `duplicate_of` or null; `next_prompt` |
@@ -112,3 +141,5 @@ original unconditional claim. A blocked review outcome cannot establish live acc
 The validator checks declared evidence integrity and references, not whether a referenced artifact
 exists or proves a claim. Live recording completion still requires human/agent inspection
 of actual Stream, playback and Library evidence. Supplied fixture refs never prove it.
+Persona/source/version validation checks declared linkage and distinct profiles, not actual
+market representativeness, truthful sourcing, storage or audience/owner approval.

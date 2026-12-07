@@ -1,0 +1,694 @@
+{
+  "schema_version": 2,
+  "basis": "supplied_fixture",
+  "live_acceptance": false,
+  "target": {
+    "project_ref": "fixture:SampleBoard",
+    "build_ref": "fixture-build-2",
+    "edition": "web",
+    "environment": "synthetic supplied transcript",
+    "checked_at": "2026-01-01T00:00:00Z"
+  },
+  "sources": {
+    "walkthrough": "fixture:walkthrough@v2",
+    "feature_outline": "fixture:features@v2",
+    "marketing_assets": "fixture:copy@v4"
+  },
+  "coverage": {
+    "rationale": "Two supplied existing ICPs and a provisional field segment justify three fictional profiles for first save, repeated save and offline expectations. This is a bounded synthetic scenario, not universal segments, actual market research, owner approval or newly run agents.",
+    "max_runs": 3,
+    "max_task_attempts": 4,
+    "stop_condition": "Analyze the four supplied attempts once; no app launch, extra agents or writes.",
+    "independent_reviews": false
+  },
+  "reviewers": [
+    {
+      "id": "novice",
+      "persona": "Solo practitioners",
+      "run_ref": "fixture-run-novice",
+      "model": "synthetic-model",
+      "model_options": {},
+      "context_ref": "fixture-context-novice",
+      "fresh_context": true,
+      "context_sources": [
+        "fixture:walkthrough@v2",
+        "fixture:audience-review/initial",
+        "fixture:personas/solo",
+        "fixture:copy@v4",
+        "fixture:audience-evidence@v1",
+        "fixture:marketing-crosswalk@v1",
+        "fixture:icps/solo@v1"
+      ],
+      "limitations": [
+        "Fictional supplied persona/run assignment, not a real reviewer, saved runtime record or market study."
+      ],
+      "persona_ref": {
+        "source_id": "ICP-SOLO",
+        "source_ref": "fixture:personas/solo",
+        "version": 1
+      },
+      "qa_overlay": "novice"
+    },
+    {
+      "id": "operator",
+      "persona": "Operations leads",
+      "run_ref": "fixture-run-operator",
+      "model": "synthetic-model",
+      "model_options": {},
+      "context_ref": "fixture-context-operator",
+      "fresh_context": true,
+      "context_sources": [
+        "fixture:features@v2",
+        "fixture:audience-review/initial",
+        "fixture:personas/operations",
+        "fixture:copy@v4",
+        "fixture:audience-evidence@v1",
+        "fixture:marketing-crosswalk@v1",
+        "fixture:icps/operations@v1"
+      ],
+      "limitations": [
+        "Fictional supplied persona/run assignment, not a real reviewer, saved runtime record or market study."
+      ],
+      "persona_ref": {
+        "source_id": "ICP-OPS",
+        "source_ref": "fixture:personas/operations",
+        "version": 1
+      },
+      "qa_overlay": "experienced operator"
+    },
+    {
+      "id": "critic",
+      "persona": "Field coordinators (hypothesis)",
+      "run_ref": "fixture-run-critic",
+      "model": "synthetic-model",
+      "model_options": {},
+      "context_ref": "fixture-context-critic",
+      "fresh_context": true,
+      "context_sources": [
+        "fixture:copy@v4",
+        "fixture:features@v2",
+        "fixture:audience-review/initial",
+        "fixture:personas/field",
+        "fixture:audience-evidence@v1",
+        "fixture:marketing-crosswalk@v1"
+      ],
+      "limitations": [
+        "Fictional supplied persona/run assignment, not a real reviewer, saved runtime record or market study."
+      ],
+      "persona_ref": {
+        "source_id": "PERSONA-FIELD",
+        "source_ref": "fixture:personas/field",
+        "version": 1
+      },
+      "qa_overlay": "critical marketing-claim reader"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "reviewer_id": "novice",
+      "task": "Create a card and reload immediately",
+      "initial_state": "Synthetic SampleBoard web edition, disposable board open",
+      "action": "Click Add card, enter title, click Save, reload after success toast",
+      "expected": "Saved card survives reload",
+      "observed": "Success toast appeared; card absent after immediate reload",
+      "status": "FAIL",
+      "evidence_type": "supplied_fixture",
+      "evidence_refs": [
+        "fixture:transcript#A1"
+      ],
+      "limitations": [
+        "Supplied fictional evidence; no live UI execution."
+      ]
+    },
+    {
+      "id": "A2",
+      "reviewer_id": "operator",
+      "task": "Create a card and reload after waiting",
+      "initial_state": "Synthetic SampleBoard web edition, disposable board open",
+      "action": "Click Save, wait two seconds, reload",
+      "expected": "Saved card survives reload",
+      "observed": "Card survived reload after two seconds",
+      "status": "PASS",
+      "evidence_type": "supplied_fixture",
+      "evidence_refs": [
+        "fixture:transcript#A2"
+      ],
+      "limitations": [
+        "Supplied fictional evidence; no live UI execution."
+      ]
+    },
+    {
+      "id": "A3",
+      "reviewer_id": "critic",
+      "task": "Export the board while offline",
+      "initial_state": "Synthetic SampleBoard web edition, disposable board open",
+      "action": "Choose Offline in test network controls; click Export CSV",
+      "expected": "Local CSV downloads under offline claim",
+      "observed": "Export showed network error; no file",
+      "status": "FAIL",
+      "evidence_type": "supplied_fixture",
+      "evidence_refs": [
+        "fixture:transcript#A3"
+      ],
+      "limitations": [
+        "Supplied fictional evidence; no live UI execution."
+      ]
+    },
+    {
+      "id": "A4",
+      "reviewer_id": "operator",
+      "task": "Viewer permission boundary",
+      "initial_state": "Synthetic SampleBoard web edition, disposable board open",
+      "action": "No action supplied",
+      "expected": "Viewer cannot edit another board",
+      "observed": "Not attempted",
+      "status": "NOT RUN",
+      "evidence_type": "none",
+      "evidence_refs": [],
+      "limitations": [
+        "Permission-boundary attempt not supplied; NOT RUN."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Save once and your card is safe.",
+      "source_ref": "fixture:copy@v4#save",
+      "verdict": "unverified",
+      "attempt_ids": [
+        "A1",
+        "A2"
+      ],
+      "limitations": [
+        "Conflicting timing outcomes in supplied evidence; no blanket persistence proof."
+      ],
+      "evidence_links": [
+        {
+          "attempt_id": "A1",
+          "relation": "contradicts",
+          "rationale": "Immediate reload lost the saved card despite the persistence promise."
+        },
+        {
+          "attempt_id": "A2",
+          "relation": "supports",
+          "rationale": "Delayed reload retained the card; this supports only the delayed condition."
+        }
+      ],
+      "qualification": null
+    },
+    {
+      "id": "C2",
+      "text": "Export your board even when offline.",
+      "source_ref": "fixture:copy@v4#export",
+      "verdict": "contradicted",
+      "attempt_ids": [
+        "A3"
+      ],
+      "limitations": [
+        "One fictional web-edition observation, not live capability proof."
+      ],
+      "evidence_links": [
+        {
+          "attempt_id": "A3",
+          "relation": "contradicts",
+          "rationale": "Offline export yielded no file despite the offline capability claim."
+        }
+      ],
+      "qualification": null
+    }
+  ],
+  "routes": [
+    {
+      "id": "R1",
+      "source_id": "BUG-11",
+      "source_ref": "fixture:canonical/BUG-11",
+      "source_revision": "fixture-v1",
+      "kind": "bug",
+      "finding_route": "usability_defect",
+      "destination_ref": "fixture:queues/project",
+      "readiness": "proposed routing only",
+      "owner_decision_needed": false,
+      "attempt_ids": [
+        "A1",
+        "A2"
+      ],
+      "provenance_refs": [
+        "fixture:transcript#A1",
+        "fixture:transcript#A2",
+        "fixture:previous-report#BUG-11"
+      ],
+      "dissent_refs": [
+        "fixture:transcript#A2"
+      ],
+      "duplicate_of": "BUG-11",
+      "next_prompt": "Refresh canonical record and carry out only its authorized next action.",
+      "priority": {
+        "impact": "Core saved work may be lost; investigate before cosmetic friction.",
+        "repeatability": "One immediate-reload failure; one delayed-reload pass. Population frequency unknown.",
+        "claim_severity": "Persistence claim remains unverified under immediate reload.",
+        "reach": "Unknown \u2014 inspect edition and audience scope.",
+        "dependencies": "Canonical source refresh and evidence readback before writes.",
+        "confidence": "Moderate in supplied fixture; timing disagreement retained.",
+        "effort": "Bounded reproduction and existing-save-path investigation; estimate not yet available.",
+        "cost": "Unknown \u2014 measure bounded task effort; no provider spend authorized."
+      },
+      "origin": {
+        "idea": null,
+        "proposal": null,
+        "classification": "technical"
+      },
+      "promotion": null
+    },
+    {
+      "id": "R2",
+      "source_id": "COPY-4",
+      "source_ref": "fixture:canonical/COPY-4",
+      "source_revision": "fixture-v1",
+      "kind": "simple change",
+      "finding_route": "content_gap",
+      "destination_ref": "fixture:queues/marketing",
+      "readiness": "proposed routing only",
+      "owner_decision_needed": false,
+      "attempt_ids": [
+        "A3"
+      ],
+      "provenance_refs": [
+        "fixture:transcript#A3"
+      ],
+      "dissent_refs": [],
+      "duplicate_of": null,
+      "next_prompt": "Refresh canonical record and carry out only its authorized next action.",
+      "priority": {
+        "impact": "Offline promise can mislead the selected audience.",
+        "repeatability": "One offline export failure in supplied evidence.",
+        "claim_severity": "Explicit offline claim contradicted in fixture web edition.",
+        "reach": "Unknown \u2014 inspect edition and audience scope.",
+        "dependencies": "Canonical source refresh and evidence readback before writes.",
+        "confidence": "Limited to supplied build and network condition.",
+        "effort": "Estimate: one copy correction draft and claim recheck; publishing separate.",
+        "cost": "Unknown \u2014 measure bounded task effort; no provider spend authorized."
+      },
+      "origin": {
+        "idea": null,
+        "proposal": null,
+        "classification": "technical"
+      },
+      "promotion": null
+    },
+    {
+      "id": "R3",
+      "source_id": "IDEA-9",
+      "source_ref": "fixture:canonical/IDEA-9",
+      "source_revision": "fixture-v1",
+      "kind": "idea",
+      "finding_route": "idea",
+      "destination_ref": "fixture:queues/ideas",
+      "readiness": "proposed routing only",
+      "owner_decision_needed": false,
+      "attempt_ids": [
+        "A3"
+      ],
+      "provenance_refs": [
+        "fixture:transcript#A3"
+      ],
+      "dissent_refs": [],
+      "duplicate_of": null,
+      "next_prompt": "Refresh canonical record and carry out only its authorized next action.",
+      "priority": {
+        "impact": "Consider showing export availability before a user goes offline.",
+        "repeatability": "One supplied failed attempt; no broader recurrence evidence.",
+        "claim_severity": "No new product promise supported.",
+        "reach": "Unknown \u2014 inspect edition and audience scope.",
+        "dependencies": "Canonical source refresh and evidence readback before writes.",
+        "confidence": "Exploration only.",
+        "effort": "Unknown \u2014 scope smallest useful hint before estimating.",
+        "cost": "Unknown \u2014 measure bounded task effort; no provider spend authorized."
+      },
+      "origin": {
+        "idea": {
+          "source_id": "IDEA-9",
+          "stage": "exploration",
+          "history_refs": [
+            "fixture:ideas/IDEA-9#opening"
+          ]
+        },
+        "proposal": null,
+        "classification": "technical"
+      },
+      "promotion": null
+    },
+    {
+      "id": "R4",
+      "source_id": "PROP-7",
+      "source_ref": "fixture:canonical/PROP-7",
+      "source_revision": "fixture-v1",
+      "kind": "proposal remainder",
+      "finding_route": "proposal_change",
+      "destination_ref": "fixture:queues/project-proposals",
+      "readiness": "proposal draft; not approved",
+      "owner_decision_needed": true,
+      "attempt_ids": [
+        "A3"
+      ],
+      "provenance_refs": [
+        "fixture:transcript#A3"
+      ],
+      "dissent_refs": [],
+      "duplicate_of": null,
+      "next_prompt": "Refresh canonical record and carry out only its authorized next action.",
+      "priority": {
+        "impact": "Offline export needs product design beyond a copy fix.",
+        "repeatability": "One supplied failed attempt; demand frequency unknown.",
+        "claim_severity": "Current marketing cannot claim this capability.",
+        "reach": "Unknown \u2014 inspect edition and audience scope.",
+        "dependencies": "Canonical source refresh and evidence readback before writes.",
+        "confidence": "Unimplemented capability in supplied feature outline.",
+        "effort": "Unknown \u2014 dependency/design review needed.",
+        "cost": "Unknown \u2014 measure bounded task effort; no provider spend authorized."
+      },
+      "origin": {
+        "idea": {
+          "source_id": "IDEA-3",
+          "stage": "promoted; proposal pending",
+          "history_refs": [
+            "fixture:ideas/IDEA-3#opening",
+            "fixture:ideas/IDEA-3#answer"
+          ]
+        },
+        "proposal": {
+          "source_id": "PROP-7",
+          "canonical_ref": "fixture:project/proposals/PROP-7",
+          "history_refs": [
+            "fixture:project/proposals/PROP-7#draft"
+          ]
+        },
+        "classification": "strategic"
+      },
+      "promotion": {
+        "canonical_proposal_ref": "fixture:project/proposals/PROP-7",
+        "idea_backlink_ref": "fixture:ideas/IDEA-3#promotion",
+        "history_refs": [
+          "fixture:ideas/IDEA-3#opening",
+          "fixture:ideas/IDEA-3#answer",
+          "fixture:ideas/IDEA-3#promotion"
+        ]
+      }
+    }
+  ],
+  "recording": {
+    "requested": true,
+    "status": "INCOMPLETE",
+    "stream_start_ref": null,
+    "finalized_asset_ref": null,
+    "library_ref": null,
+    "playback_verified": false,
+    "limitations": [
+      "Only a screenshot/transcript was supplied. No actual Stream recording start, playable final asset or Library handoff."
+    ]
+  },
+  "handoff": {
+    "reporting_state": "prepared",
+    "readback_ref": null,
+    "publication_authorized": false,
+    "approval_ref": null,
+    "retest_status": "NOT RUN",
+    "retest_ref": null,
+    "next_prompt": "Review the proposed canonical routing; draft only authorized copy fixes, hold PROP-7 pending proposal approval, then retest changed material with real evidence."
+  },
+  "audience_review": {
+    "source_id": "AUDIENCE-1",
+    "source_ref": "fixture:audience-review/initial",
+    "version": 1,
+    "state": "supplied",
+    "readback_ref": null,
+    "input_refs": {
+      "marketing_assets": "fixture:copy@v4",
+      "walkthrough": "fixture:walkthrough@v2",
+      "feature_outline": "fixture:features@v2",
+      "existing_icps": "fixture:icp-index@v1",
+      "market_audience_evidence": "fixture:audience-evidence@v1",
+      "marketing_crosswalk": "fixture:marketing-crosswalk@v1"
+    },
+    "icp_reconciliation": {
+      "outcome": "extended",
+      "source_refs": [
+        "fixture:icps/solo@v1",
+        "fixture:icps/operations@v1"
+      ],
+      "rationale": "Reuse the two existing canonical ICP IDs; add labelled personality hypotheses and one provisional field persona, not a duplicate ICP or verified market segment."
+    },
+    "personas": [
+      {
+        "source_id": "ICP-SOLO",
+        "source_ref": "fixture:personas/solo",
+        "version": 1,
+        "origin_review_ref": "fixture:audience-review/initial",
+        "origin_review_version": 1,
+        "history_refs": [
+          "fixture:personas/solo@v1"
+        ],
+        "source_context_refs": [
+          "fixture:audience-review/initial",
+          "fixture:copy@v4",
+          "fixture:audience-evidence@v1",
+          "fixture:marketing-crosswalk@v1",
+          "fixture:icps/solo@v1"
+        ],
+        "icp_source_refs": [
+          "fixture:icps/solo@v1"
+        ],
+        "attributes": {
+          "target_segment": {
+            "value": "Solo practitioners",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "goals_jobs": {
+            "value": "Track client tasks without administration",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "experience_context": {
+            "value": "New to board software",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "constraints_budget": {
+            "value": "Limited setup time and a small software budget",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "decision_criteria": {
+            "value": "Visible save result and easy recovery",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "expectations_frictions": {
+            "value": "Expects saved work to survive reload",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/solo@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "personality": {
+            "value": "Cautious, concrete and deliberate",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "communication_style": {
+            "value": "Short plain-language questions",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "review_style": {
+            "value": "Check the first result before exploring options",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          }
+        }
+      },
+      {
+        "source_id": "ICP-OPS",
+        "source_ref": "fixture:personas/operations",
+        "version": 1,
+        "origin_review_ref": "fixture:audience-review/initial",
+        "origin_review_version": 1,
+        "history_refs": [
+          "fixture:personas/operations@v1"
+        ],
+        "source_context_refs": [
+          "fixture:audience-review/initial",
+          "fixture:copy@v4",
+          "fixture:audience-evidence@v1",
+          "fixture:marketing-crosswalk@v1",
+          "fixture:icps/operations@v1"
+        ],
+        "icp_source_refs": [
+          "fixture:icps/operations@v1"
+        ],
+        "attributes": {
+          "target_segment": {
+            "value": "Operations leads",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "goals_jobs": {
+            "value": "Coordinate team handoffs reliably",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "experience_context": {
+            "value": "Experienced workflow operator",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "constraints_budget": {
+            "value": "Team budget with permission and audit constraints",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "decision_criteria": {
+            "value": "Reliable persistence and predictable repeated actions",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "expectations_frictions": {
+            "value": "Sensitive to timing and handoff friction",
+            "basis": "documented",
+            "source_refs": [
+              "fixture:icps/operations@v1"
+            ],
+            "hypothesis_note": ""
+          },
+          "personality": {
+            "value": "Methodical, analytical and patient",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "communication_style": {
+            "value": "Precise process-oriented feedback",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "review_style": {
+            "value": "Probe repeatability and recovery without assuming a fault",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          }
+        }
+      },
+      {
+        "source_id": "PERSONA-FIELD",
+        "source_ref": "fixture:personas/field",
+        "version": 1,
+        "origin_review_ref": "fixture:audience-review/initial",
+        "origin_review_version": 1,
+        "history_refs": [
+          "fixture:personas/field@v1"
+        ],
+        "source_context_refs": [
+          "fixture:audience-review/initial",
+          "fixture:copy@v4",
+          "fixture:audience-evidence@v1",
+          "fixture:marketing-crosswalk@v1"
+        ],
+        "icp_source_refs": [],
+        "attributes": {
+          "target_segment": {
+            "value": "Field coordinators (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "goals_jobs": {
+            "value": "Carry task information between connectivity zones",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "experience_context": {
+            "value": "Practical spreadsheet user (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "constraints_budget": {
+            "value": "Intermittent network and unmeasured budget (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "decision_criteria": {
+            "value": "Clear offline limits before relying on an export",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "expectations_frictions": {
+            "value": "Expects the advertised offline task to work",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "personality": {
+            "value": "Pragmatic and curious (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "communication_style": {
+            "value": "Direct situational examples (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          },
+          "review_style": {
+            "value": "Compare claims with observed constraints (hypothesis)",
+            "basis": "hypothesis",
+            "source_refs": [],
+            "hypothesis_note": "Synthetic review hypothesis; no audience research or owner approval supports this trait."
+          }
+        }
+      }
+    ]
+  }
+}

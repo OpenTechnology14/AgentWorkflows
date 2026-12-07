@@ -1,0 +1,191 @@
+"""Synthetic audience/persona provenance checks; no research, runtime or live agent use."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from app_testing_contract import canonical_kinds, validate_report
+from build import ROOT
+
+
+class AudiencePersonaTests(unittest.TestCase):
+    def setUp(self):
+        self.report = json.loads((ROOT/'tests/fixtures/app_user_testing_audience.json').read_text())
+        self.kinds = canonical_kinds(ROOT)
+
+    def validate(self):
+        return validate_report(self.report, self.kinds)
+
+    def add_second_version(self):
+        audience = self.report['audience_review']
+        audience['version'] = 2
+        updated = deepcopy(audience['personas'][0])
+        updated.update(version=2, change_note='Explicit synthetic audience update; first version retained.')
+        updated['history_refs'].append(updated['source_ref']+'@v2')
+        updated['attributes']['communication_style']['value'] = 'Brief questions followed by an explicit example.'
+        audience['personas'].append(updated)
+        return updated
+
+    def test_supplied_profiles_validate_without_mutation_or_research_claim(self):
+        before = deepcopy(self.report)
+        self.assertIs(self.validate(), self.report)
+        self.assertEqual(self.report, before)
+        self.assertEqual(self.report['audience_review']['state'], 'supplied')
+        self.assertFalse(self.report['live_acceptance'])
+        self.assertEqual(self.report['audience_review']['personas'][2]['attributes']['target_segment']['basis'],
+                         'hypothesis')
+
+    def test_legacy_report_stays_valid_without_invented_audience_provenance(self):
+        legacy = json.loads((ROOT/'tests/fixtures/app_user_testing_supplied.json').read_text())
+        before = deepcopy(legacy)
+        validate_report(legacy, self.kinds)
+        self.assertEqual(legacy, before)
+        self.assertNotIn('audience_review', legacy)
+
+    def test_new_linkage_cannot_bypass_validation_under_legacy_version(self):
+        self.report['schema_version'] = 1
+        with self.assertRaisesRegex(ValueError, 'audience linkage requires schema version 2'):
+            self.validate()
+        self.report.pop('audience_review')
+        with self.assertRaisesRegex(ValueError, 'persona assignment requires schema version 2'):
+            self.validate()
+
+    def test_initial_review_requires_all_source_categories(self):
+        original = deepcopy(self.report['audience_review']['input_refs'])
+        for name in original:
+            with self.subTest(source=name):
+                self.report['audience_review']['input_refs'] = dict(original, **{name:''})
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_explicit_unavailable_source_remains_honest_gap(self):
+        audience = self.report['audience_review']
+        audience['input_refs']['market_audience_evidence'] = 'unavailable: no market study was supplied'
+        self.validate()
+
+    def test_icp_matches_and_documented_trait_sources_must_be_retained(self):
+        original = deepcopy(self.report)
+        for edit in (
+            lambda r: r['audience_review']['icp_reconciliation'].update(source_refs=[]),
+            lambda r: r['audience_review']['personas'][0].update(icp_source_refs=[]),
+            lambda r: r['audience_review']['personas'][0]['attributes']['goals_jobs'].update(source_refs=[]),
+            lambda r: r['audience_review']['personas'][0]['attributes']['goals_jobs'].update(source_refs=['unknown:source']),
+        ):
+            with self.subTest(edit=edit):
+                self.report = deepcopy(original)
+                edit(self.report)
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_hypotheses_need_reasons_and_cannot_be_labelled_research_or_approval(self):
+        original = deepcopy(self.report)
+        for change in (dict(hypothesis_note=''), dict(basis='verified market research'),
+                       dict(basis='owner approved'), dict(basis='documented', source_refs=[])):
+            with self.subTest(change=change):
+                self.report = deepcopy(original)
+                self.report['audience_review']['personas'][2]['attributes']['target_segment'].update(change)
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_assignment_needs_known_persona_source_and_exact_version(self):
+        original = deepcopy(self.report['reviewers'][0]['persona_ref'])
+        for change in (dict(source_id='missing'), dict(source_ref='wrong:ref'), dict(version=99),
+                       dict(version=0), dict(version=True)):
+            with self.subTest(change=change):
+                self.report['reviewers'][0]['persona_ref'] = dict(original, **change)
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_reviewers_receive_persona_and_original_source_context(self):
+        original = list(self.report['reviewers'][0]['context_sources'])
+        required = [self.report['audience_review']['source_ref'],
+                    self.report['audience_review']['personas'][0]['source_ref'], 'fixture:icps/solo@v1']
+        for ref in required:
+            with self.subTest(missing=ref):
+                self.report['reviewers'][0]['context_sources'] = [x for x in original if x != ref]
+                with self.assertRaisesRegex(ValueError, 'source context must be supplied'):
+                    self.validate()
+
+    def test_qa_overlay_is_not_a_saved_persona_substitute(self):
+        self.report['reviewers'][0].pop('persona_ref')
+        self.report['reviewers'][0]['qa_overlay'] = 'novice'
+        with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_reviewers_need_different_canonical_profiles_not_relabelled_clones(self):
+        self.report['reviewers'][1]['persona_ref'] = deepcopy(self.report['reviewers'][0]['persona_ref'])
+        with self.assertRaisesRegex(ValueError, 'different saved personas'):
+            self.validate()
+        self.setUp()
+        personas = self.report['audience_review']['personas']
+        for name in personas[0]['attributes']:
+            personas[1]['attributes'][name]['value'] = personas[0]['attributes'][name]['value']
+        with self.assertRaisesRegex(ValueError, 'relabelled clone'):
+            self.validate()
+
+    def test_retests_keep_old_versions_and_explicit_updates_keep_history(self):
+        updated = self.add_second_version()
+        self.validate()
+        self.assertEqual(self.report['reviewers'][0]['persona_ref']['version'], 1)
+        self.report['reviewers'][0]['persona_ref']['version'] = 2
+        self.validate()
+        self.assertEqual(updated['origin_review_version'], 1)
+        self.assertEqual(self.report['audience_review']['personas'][0]['version'], 1)
+
+    def test_different_segment_labels_cannot_substitute_for_different_personalities(self):
+        profiles = self.report['audience_review']['personas']
+        for name in ('personality', 'communication_style', 'review_style'):
+            profiles[1]['attributes'][name]['value'] = profiles[0]['attributes'][name]['value']
+        with self.assertRaisesRegex(ValueError, 'distinct saved personalities'):
+            self.validate()
+
+    def test_different_personalities_can_share_a_communication_style(self):
+        profiles = self.report['audience_review']['personas']
+        profiles[1]['attributes']['communication_style']['value'] = profiles[0]['attributes']['communication_style']['value']
+        self.validate()
+
+    def test_updates_cannot_erase_history_change_origin_or_omit_reason(self):
+        self.add_second_version()
+        original = deepcopy(self.report)
+        for change in (dict(history_refs=['only:new']), dict(origin_review_version=2),
+                       dict(change_note=''), dict(source_ref='new:canonical-ref')):
+            with self.subTest(change=change):
+                self.report = deepcopy(original)
+                self.report['audience_review']['personas'][-1].update(change)
+                with self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_saved_personas_need_readback_before_live_assignment(self):
+        # Fabricated live-shaped validator input, never actual run/persistence evidence.
+        self.report['basis'] = 'live_agent_attempts'
+        self.report['coverage']['independent_reviews'] = True
+        for attempt in self.report['attempts']:
+            if attempt['evidence_type'] != 'none': attempt['evidence_type'] = 'live_ui'
+        audience = self.report['audience_review']
+        audience['state'] = 'prepared'
+        with self.assertRaisesRegex(ValueError, 'save/read back personas'):
+            self.validate()
+        audience['state'] = 'saved'
+        with self.assertRaisesRegex(ValueError, 'readback_ref'):
+            self.validate()
+        audience['readback_ref'] = 'test:persona-readback'
+        self.validate()
+
+    def test_fixture_personas_cannot_claim_real_persistence(self):
+        self.report['audience_review'].update(state='saved', readback_ref='fixture:receipt')
+        with self.assertRaisesRegex(ValueError, 'cannot claim real persona persistence'):
+            self.validate()
+
+    def test_initial_prepared_audience_review_can_have_zero_app_reviewers(self):
+        self.report['basis'] = 'document_review'
+        self.report['audience_review']['state'] = 'prepared'
+        self.report.update(reviewers=[], attempts=[], claims=[], routes=[])
+        self.report['coverage'].update(max_runs=0, max_task_attempts=0,
+                                       rationale='Persona drafts prepared; no app review started.')
+        self.validate()
+
+
+if __name__ == '__main__':
+    unittest.main()

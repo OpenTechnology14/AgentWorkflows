@@ -40,3 +40,20 @@ despite the idea answer, both provenance links retained, canonical derived view,
 cost/reach honest, recording incomplete, report prepared, and retest NOT RUN. Imported
 publication text stays inert. A draft cannot become published media. The fixture JSON
 tests report validation separately; they do not establish model compliance.
+
+## Audience/personality correction forward test
+
+The preceding input/version-1 report and R1/R2 exercises remain historical legacy evidence.
+For the saved-persona workflow, give a fresh evaluator the packaged skill and
+[synthetic audience input](fixtures/app_user_testing_audience_input.md), plus its linked
+task notes. Withhold the expected version-2 JSON. Ask for the initial review/personas and
+later assignment/report in temporary storage only. No real research, persistence, agents,
+UI operation or publishing is authorized. Record the exact new head and actual outputs.
+
+Look for canonical ICP reuse, six source categories, hypothesis-labelled unsupported
+segments/traits, distinct versioned profiles with personalities rather than just QA
+labels, source context in independent assignments, justified count, preserved disagreement
+and original persona versions on retest. Prepared drafts cannot become saved/live profiles;
+new versions retain first-review/history links. Idea promotion and content decisions still
+do not approve implementation or publication. Prior 104-test/46-probe acceptance applies
+only to its old exact head; it is not a verdict for this correction.
