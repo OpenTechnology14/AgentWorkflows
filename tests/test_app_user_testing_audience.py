@@ -253,6 +253,113 @@ class AudiencePersonaTests(unittest.TestCase):
         self.validate()
         self.assertEqual(self.report, before)
 
+    def bind_http_test_ref(self, index, ref, number=1):
+        profile = self.report['audience_review']['personas'][index]
+        profile.update(source_ref=ref, version=number, history_refs=[ref+'@v1'])
+        if number > 1:
+            profile.update(history_refs=[ref+'@v1', ref+'@v2'], change_note='Explicit synthetic version.')
+        self.report['reviewers'][index]['persona_ref'].update(source_ref=ref, version=number)
+        self.report['reviewers'][index]['context_sources'].append(ref)
+
+    def test_r4_equivalent_http_refs_cannot_create_different_personas(self):
+        baseline = deepcopy(self.report)
+        pairs = (
+            ('https://example.invalid/profiles#solo', 'https://EXAMPLE.INVALID/profiles#solo'),
+            ('https://example.invalid/profiles#solo', 'HTTPS://example.invalid/profiles#solo'),
+            ('https://example.invalid/profiles#solo', 'https://example.invalid:443/profiles#solo'),
+            ('http://example.invalid/profiles#solo', 'HTTP://EXAMPLE.INVALID:80/profiles#solo'),
+            ('https://example.invalid#solo', 'https://example.invalid/#solo'),
+        )
+        for first, alias in pairs:
+            for number in (1, 2):
+                for live_shaped in (False, True):
+                    with self.subTest(alias=alias, version=number, live_shaped=live_shaped):
+                        self.report = deepcopy(baseline)
+                        self.bind_http_test_ref(0, first)
+                        self.bind_http_test_ref(1, alias, number)
+                        if live_shaped:
+                            # Fabricated branch input only; no actual live task/storage evidence.
+                            self.report['basis'] = 'live_agent_attempts'
+                            self.report['coverage']['independent_reviews'] = True
+                            self.report['audience_review'].update(state='saved', readback_ref='test:readback')
+                            for attempt in self.report['attempts']:
+                                if attempt['evidence_type'] != 'none': attempt['evidence_type'] = 'live_ui'
+                        before = deepcopy(self.report)
+                        with self.assertRaisesRegex(ValueError, 'canonical record ref aliases different source IDs'):
+                            self.validate()
+                        self.assertEqual(self.report, before)
+
+    def test_r4_padded_canonical_ids_refs_and_controls_reject(self):
+        baseline = deepcopy(self.report)
+        edits = (
+            lambda r: r['audience_review'].update(source_id=' AUDIENCE-1'),
+            lambda r: r['audience_review']['personas'][0].update(source_id='ICP-SOLO '),
+            lambda r: r['reviewers'][0]['persona_ref'].update(source_id=' ICP-SOLO '),
+            lambda r: r['audience_review']['personas'][0].update(source_ref=' https://example.invalid/profiles#solo '),
+            lambda r: r['reviewers'][0]['persona_ref'].update(source_ref='fixture:personas/solo '),
+            lambda r: r['audience_review']['personas'][0].update(source_ref='https://exam\tple.invalid/profiles#solo'),
+            lambda r: r['audience_review']['personas'][0].update(source_ref='fixture:personas/so\nlo'),
+        )
+        for edit in edits:
+            with self.subTest(edit=edit):
+                self.report = deepcopy(baseline)
+                edit(self.report)
+                with self.assertRaisesRegex(ValueError, 'not canonical'):
+                    self.validate()
+
+    def test_r4_meaningful_http_path_query_fragment_and_endpoint_differences_stay_distinct(self):
+        baseline = deepcopy(self.report)
+        pairs = (
+            ('https://example.invalid/Profiles#solo', 'https://example.invalid/profiles#solo'),
+            ('https://example.invalid/profiles?Role=solo#card', 'https://example.invalid/profiles?role=solo#card'),
+            ('https://example.invalid/profiles?id=Solo#card', 'https://example.invalid/profiles?id=solo#card'),
+            ('https://example.invalid/profiles?a=1&b=2#card', 'https://example.invalid/profiles?b=2&a=1#card'),
+            ('https://example.invalid/profiles#Solo', 'https://example.invalid/profiles#solo'),
+            ('https://example.invalid/profiles#solo', 'https://example.invalid/profiles?#solo'),
+            ('https://example.invalid/profiles', 'https://example.invalid/profiles#'),
+            ('https://example.invalid/profiles#solo', 'https://example.invalid:444/profiles#solo'),
+            ('http://example.invalid/profiles#solo', 'https://example.invalid/profiles#solo'),
+        )
+        for first, second in pairs:
+            with self.subTest(first=first, second=second):
+                self.report = deepcopy(baseline)
+                self.bind_http_test_ref(0, first)
+                self.bind_http_test_ref(1, second)
+                before = deepcopy(self.report)
+                self.validate()
+                self.assertEqual(self.report, before)
+
+    def test_r4_opaque_scheme_record_refs_and_ids_remain_case_sensitive(self):
+        self.bind_http_test_ref(0, 'Fixture:Profiles#solo')
+        self.bind_http_test_ref(1, 'fixture:Profiles#solo')
+        self.report['audience_review']['personas'][1]['source_id'] = 'icp-solo'
+        self.report['reviewers'][1]['persona_ref']['source_id'] = 'icp-solo'
+        self.validate()
+
+    def test_r4_http_equivalent_binding_and_version_history_remain_valid(self):
+        self.bind_http_test_ref(0, 'https://example.invalid/profiles#solo')
+        self.report['reviewers'][0]['persona_ref']['source_ref'] = 'HTTPS://EXAMPLE.INVALID:443/profiles#solo'
+        updated = self.add_second_version()
+        updated['source_ref'] = 'HTTPS://EXAMPLE.INVALID:443/profiles#solo'
+        before = deepcopy(self.report)
+        self.validate()
+        self.assertEqual(self.report, before)
+        self.assertEqual(self.report['reviewers'][0]['persona_ref']['version'], 1)
+        self.report['reviewers'][1]['persona_ref'] = {
+            name:updated[name] for name in ('source_id', 'source_ref', 'version')}
+        with self.assertRaisesRegex(ValueError, 'canonical records, not versions or aliases'):
+            self.validate()
+
+    def test_r4_ambiguous_or_malformed_http_refs_require_absolute_canonical_input(self):
+        baseline = deepcopy(self.report)
+        for ref in ('https:profiles#solo', 'https://example.invalid:bad/profiles#solo',
+                    'https://example.invalid/pro files#solo'):
+            with self.subTest(ref=ref):
+                self.report = deepcopy(baseline)
+                self.report['audience_review']['personas'][0]['source_ref'] = ref
+                with self.assertRaises(ValueError):
+                    self.validate()
+
 
 if __name__ == '__main__':
     unittest.main()

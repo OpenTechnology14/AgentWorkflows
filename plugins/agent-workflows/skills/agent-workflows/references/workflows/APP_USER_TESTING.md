@@ -41,6 +41,15 @@ records share a document. Reconcile aliases before reporting; another ID or chan
 attributes cannot turn the same record into a different persona. Each identity/version
 has one immutable snapshot. Retain versions as history, not extra audience diversity.
 
+Compare HTTP(S) record refs with scheme/host case, default ports and an empty root path
+normalized in an identity key; retain the original evidence text. Reject padded IDs/refs
+and control characters. IDs and opaque schemes remain case sensitive. Preserve path,
+query and fragment spelling/selectors, including meaningful case and empty delimiters.
+This is not a URL resolver: redirects, DNS aliases, IDNA, alternate IP spellings, path/
+percent-encoding and application-specific aliases need canonical source reconciliation.
+When equivalence is ambiguous, require one consistently declared profile-qualified ref;
+different strings do not prove different external records. No source fetch is implied.
+
 Identify the target segments supported by those sources. Create and **save/version** the
 smallest useful set of reusable personas in the target's existing authorized records.
 Each persona records its canonical source ID/ref/version, first audience-review ref and

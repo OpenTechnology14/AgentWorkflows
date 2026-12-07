@@ -33,6 +33,11 @@ across versions. Shared documents need record selectors/anchors in refs, not a d
 ID pointing to the same document record. A same-identity/version snapshot appears once;
 conflicting or identical duplicates reject. Multiple versions are retained history and
 cannot count as different assigned personas, even under aliases or changed attributes.
+HTTP(S) identity keys normalize scheme/host case, default port and empty root path only;
+raw evidence is not rewritten. Padded IDs/refs and control characters reject. IDs, opaque
+refs and path/query/fragment values remain case sensitive; empty query/fragment delimiters
+are retained. Other URI/server aliases are not resolved: reconcile uncertain equivalence
+to one canonical declared record ref before claiming diversity, without fetching sources.
 
 ## Independent coverage and attempts
 

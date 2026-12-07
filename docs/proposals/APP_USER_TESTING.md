@@ -1,14 +1,15 @@
 # AW001 — reusable app-user-testing slice
 
-> **State:** R3 canonical-persona identity repair authorized; fresh R4 exact-head review required · **Date:** 2026-12-06
+> **State:** R4 URI identity repair authorized; fresh R5 exact-head review required · **Date:** 2026-12-06
 
 | Parent / slice | Kind | Authority | Driver / reviewer | Next checkpoint |
 |---|---|---|---|---|
-| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief, required audience/persona correction and R3 repair; public instructions/packages only | Codex gpt-6.1-sol (high) / R3 requested changes on `6048abb`; R4 pending | Reject canonical persona aliases, preserve version history and return exact descendant |
+| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief, required audience/persona correction and URI identity repair; public instructions/packages only | Codex gpt-6.1-sol (high) / R4 requested changes on `15d798e`; R5 pending | Reject safe HTTP aliases, preserve meaningful selectors/history and return exact descendant |
 
 Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
 base `main`; R1 requested changes and R2 accepted exact `b9084f6`, as recorded below.
-R3 requested a canonical identity repair on `6048abb`; R4 exact-head review and merge remain held.
+R3 repaired raw canonical identity; R4 requested HTTP URI equivalence handling on `15d798e`.
+Fresh R5 exact-head review and merge remain held.
 
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
@@ -195,6 +196,29 @@ synthetic report fixtures, public-content checks and 346 local links. Skill Crea
 validation passed in the existing Python/PyYAML environment; no install. Diff check passed.
 Historical v1/v2 fixture files are unchanged. These are author checks, not R4 acceptance.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; R3 F1 correction validated; next:
-push a normal descendant to PR #9 and return exact head/hashes for fresh R4 review. Keep
-consumer acceptance, merge, installation, deployment and publishing held.
+## R4 URI finding and author response
+
+R4 requested changes on exact `15d798e467e4be803ac75daf109447c6462a0247`. R3's raw-ref
+aliases and prior R1 claim/coverage cases rejected correctly, but HTTP(S) scheme/host
+case variants and padded refs still counted as different records. Historical 127-test,
+build/verifier/skill PASS and known-input NONBLIND exercise do not accept this new head.
+
+F1 / P2 response: derive a nonmutating HTTP(S) identity key for canonical maps, snapshot
+provenance/bindings and reviewer distinctness. Normalize scheme/host case, default ports
+and empty root path; reject padded canonical IDs/refs and controls. Keep IDs/opaque refs
+and path/query/fragment bytes case sensitive, including empty selector/query delimiters.
+Retain legitimate versions and qualified profile selectors. No URL fetch, generalized
+resolver, source-truth inference, runtime/API or private change is added. Other server/
+URI aliases remain a source-reconciliation obligation, not proof of distinct records.
+
+Author correction checks: 133 tests passed, including six URI regression methods.
+Replayed all 41 frozen R4 inputs without modifying them: API/CLI agree, all 12 normalized
+alias variants reject, positive/declared-limit outcomes remain intact. Legacy v1/v2
+fixture bytes are unchanged. Build regenerated 58 outputs; verifier passed package
+parity, both fixtures, public-content checks and 346 links. Skill Creator passed in the
+existing approved Python/PyYAML environment; diff check passed. No dependency install or
+source fetch occurred. These results do not grant R5 or consumer acceptance.
+
+Checkpoint: branch `codex/app-user-testing-workflow`; R4 F1 correction validated; next:
+push a normal descendant to PR #9 for fresh R5 review. Keep Creator frozen and consumer
+acceptance, merge, installation, deployment and publishing held.

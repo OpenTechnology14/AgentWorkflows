@@ -5,6 +5,7 @@ No artifact fetching, agent execution, scoring, canonical writes or live accepta
 import argparse
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def validate_report(report, kinds):
@@ -55,6 +56,32 @@ def validate_report(report, kinds):
     def version(value, label):
         check(type(value) is int and value > 0, f'{label}: expected positive integer version')
 
+    def canonical_id(value, label):
+        text(value, label)
+        check(value == value.strip() and not any(ord(c) < 32 or ord(c) == 127 for c in value),
+              f'{label}: padded identifiers or control characters are not canonical')
+        return value
+
+    def record_key(value, label):
+        canonical_id(value, label)
+        scheme = value.partition(':')[0].lower()
+        if scheme not in ('http', 'https'):
+            return ('opaque', value)  # Unknown schemes/selectors retain exact case and spelling.
+        check(not any(c.isspace() for c in value), f'{label}: HTTP(S) refs cannot contain raw whitespace')
+        try:
+            parsed = urlsplit(value)
+            host, port = parsed.hostname, parsed.port
+        except ValueError as error:
+            raise ValueError(f'{label}: invalid HTTP(S) record ref') from error
+        check(bool(host) and bool(parsed.netloc), f'{label}: use an absolute HTTP(S) record ref')
+        default_port = 80 if scheme == 'http' else 443
+        userinfo = parsed.netloc.rsplit('@', 1)[0] if '@' in parsed.netloc else None
+        # Only scheme-defined equivalences. Preserve query/fragment delimiters and all
+        # path/query/selector bytes; never fetch, follow redirects or infer server aliases.
+        return ('http', scheme, userinfo, host, None if port == default_port else port,
+                parsed.path or '/', parsed.query, '?' in value.partition('#')[0],
+                parsed.fragment, '#' in value)
+
     obj(report, 'report')
     schema = report.get('schema_version')
     check(type(schema) is int and schema in (1, 2), 'schema_version: expected legacy 1 or audience-linked 2')
@@ -83,6 +110,8 @@ def validate_report(report, kinds):
     else:
         audience = report.get('audience_review')
         fields(audience, 'source_id source_ref', 'audience_review')
+        canonical_id(audience['source_id'], 'audience_review.source_id')
+        audience_key = record_key(audience['source_ref'], 'audience_review.source_ref')
         version(audience.get('version'), 'audience_review.version')
         state = audience.get('state')
         check(state in ('prepared', 'saved', 'supplied'), 'audience_review.state: invalid')
@@ -107,18 +136,21 @@ def validate_report(report, kinds):
         canonical_origins = {}
         for profile in profiles:
             fields(profile, 'source_id source_ref origin_review_ref', 'persona')
+            canonical_id(profile['source_id'], 'persona.source_id')
+            profile_key = record_key(profile['source_ref'], 'persona.source_ref')
+            origin_key = record_key(profile['origin_review_ref'], 'persona.origin_review_ref')
             version(profile.get('version'), 'persona.version')
             version(profile.get('origin_review_version'), 'persona.origin_review_version')
-            check(profile['origin_review_ref'] == audience['source_ref'] and
+            check(origin_key == audience_key and
                   profile['origin_review_version'] <= audience['version'],
                   'persona: preserve first audience-review provenance')
             key = (profile['source_id'], profile['version'])
             check(key not in persona_versions, 'persona: duplicate snapshot version')
-            check(canonical_refs.setdefault(profile['source_id'], profile['source_ref']) == profile['source_ref'],
+            check(canonical_refs.setdefault(profile['source_id'], profile_key) == profile_key,
                   'persona: canonical source ref changed across versions')
-            check(canonical_ids.setdefault(profile['source_ref'], profile['source_id']) == profile['source_id'],
+            check(canonical_ids.setdefault(profile_key, profile['source_id']) == profile['source_id'],
                   'persona: canonical record ref aliases different source IDs')
-            origin = (profile['origin_review_ref'], profile['origin_review_version'])
+            origin = (origin_key, profile['origin_review_version'])
             check(canonical_origins.setdefault(profile['source_id'], origin) == origin,
                   'persona: first-review origin changed across versions')
             persona_versions[key] = profile
@@ -164,18 +196,20 @@ def validate_report(report, kinds):
         else:
             binding = reviewer.get('persona_ref')
             fields(binding, 'source_id source_ref', 'reviewer.persona_ref')
+            canonical_id(binding['source_id'], 'reviewer.persona_ref.source_id')
+            binding_key = record_key(binding['source_ref'], 'reviewer.persona_ref.source_ref')
             version(binding.get('version'), 'reviewer.persona_ref.version')
             profile = persona_versions.get((binding['source_id'], binding['version']))
-            check(profile is not None and binding['source_ref'] == profile['source_ref'],
+            check(profile is not None and binding_key == record_key(profile['source_ref'], 'persona.source_ref'),
                   'reviewer: unknown saved persona source/version')
-            check(profile['source_ref'] not in assigned_personas,
+            check(binding_key not in assigned_personas,
                   'reviewer: use different saved personas (canonical records, not versions or aliases)')
             fingerprint = tuple(profile['attributes'][name]['value'].strip().casefold() for name in attributes)
             check(fingerprint not in assigned_profiles, 'reviewer: relabelled clone is not a different profile')
             style = tuple(profile['attributes'][name]['value'].strip().casefold()
                           for name in ('personality', 'communication_style', 'review_style'))
             check(style not in assigned_styles, 'reviewer: different audience labels need distinct saved personalities')
-            assigned_personas.add(profile['source_ref'])
+            assigned_personas.add(binding_key)
             assigned_profiles.add(fingerprint)
             assigned_styles.add(style)
             required_context = {audience['source_ref'], profile['source_ref'], *profile['source_context_refs']}
