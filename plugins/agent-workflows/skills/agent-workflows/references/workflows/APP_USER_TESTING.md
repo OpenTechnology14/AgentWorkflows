@@ -27,6 +27,16 @@ or new credentials from a walkthrough. Sanitize private artifacts before reporti
 
 ## First review: target audience and saved personalities
 
+Content Creator's **Marketing MCP/process** primarily owns this initial audience review
+and the saved versioned personalities. Agent Reporting consumes the **same canonical
+audience review/profile source** for app testing and intake. Discover existing ICPs,
+audience sources and Marketing Crosswalk; preserve their canonical ownership and refs.
+The shared canonical profile location/persistence integration is not yet implemented or
+verified by this contract. Until actual location/controls/readback are established, keep
+drafts prepared. Do not create separate marketing/testing profiles, a registry, server or
+automatic adapter. MCP extension/routing is technical integration under existing contracts;
+this ownership clarification needs no owner framework choice.
+
 Before app testing, perform the initial audience/marketing review. Inspect the current
 marketing assets, walkthrough, feature outline, existing ideal customer profiles (ICPs),
 market-audience evidence and Marketing Crosswalk. Record exact refs/versions and missing
@@ -51,7 +61,10 @@ When equivalence is ambiguous, require one consistently declared profile-qualifi
 different strings do not prove different external records. No source fetch is implied.
 
 Identify the target segments supported by those sources. Create and **save/version** the
-smallest useful set of reusable personas in the target's existing authorized records.
+smallest useful set of reusable personas through the discovered shared canonical controls
+under Marketing's authority. Agent Reporting routes proposed audience/profile changes back
+to that source. Reports may retain immutable evidence snapshots with the original refs/
+versions; these are not separately owned, editable testing personalities or a second source.
 Each persona records its canonical source ID/ref/version, first audience-review ref and
 version, target segment, goals/jobs, experience/context, constraints/budget, decision
 criteria, expectations/frictions, personality, communication style and review style.

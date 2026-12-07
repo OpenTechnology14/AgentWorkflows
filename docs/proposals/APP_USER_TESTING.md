@@ -1,15 +1,16 @@
 # AW001 — reusable app-user-testing slice
 
-> **State:** R4 URI identity repair authorized; fresh R5 exact-head review required · **Date:** 2026-12-06
+> **State:** Bounded Marketing/profile ownership clarification authorized; focused review pending · **Date:** 2026-12-06
 
 | Parent / slice | Kind | Authority | Driver / reviewer | Next checkpoint |
 |---|---|---|---|---|
-| AW001 / app-user-testing-public | proposal remainder | Owner's bounded implementation brief, required audience/persona correction and URI identity repair; public instructions/packages only | Codex gpt-6.1-sol (high) / R4 requested changes on `15d798e`; R5 pending | Reject safe HTTP aliases, preserve meaningful selectors/history and return exact descendant |
+| AW001 / app-user-testing-public | proposal remainder | Owner's required Marketing/profile ownership clarification; generic docs/package only | Codex gpt-6.1-sol (high) / R5 passed `08f9c0d`; new focused review pending | Clarify one Marketing-owned canonical source consumed by Agent Reporting; return exact descendant |
 
 Public implementation: [PR #9](https://github.com/OpenTechnology14/AgentWorkflows/pull/9),
 base `main`; R1 requested changes and R2 accepted exact `b9084f6`, as recorded below.
 R3 repaired raw canonical identity; R4 requested HTTP URI equivalence handling on `15d798e`.
-Fresh R5 exact-head review and merge remain held.
+R5 passed exact `08f9c0d`; this ownership clarification needs its own focused review.
+Merge and consumer acceptance remain held.
 
 This is the public slice of the supplied AW001 assignment, not a new product or a second
 backlog. Fresh public main has no AW001 proposal file or canonical proposal registry.
@@ -20,9 +21,13 @@ created here. Registration does not approve implementation beyond the owner's br
 
 ## Outcome, scope and authority
 
-Give an assistant an initial audience/marketing review that reconciles existing ICPs and
-saves versioned reusable personalities before evidence-backed app task attempts, marketing
-claim checks and prioritized routing into existing queues. A facilitator
+Content Creator Marketing MCP/process primarily owns the initial audience/marketing review
+and saved versioned personalities, reconciling existing ICPs and Marketing Crosswalk.
+Agent Reporting consumes that same canonical audience/profile source for evidence-backed
+app task attempts, claim checks and intake/routing. Shared profile location/persistence
+integration is not yet implemented or verified by this contract; discover existing sources
+and controls, leaving drafts prepared until actual readback. No duplicate marketing/testing
+personalities, registry, server or automatic adapter is authorized. A facilitator
 discovers actual Agent Reporting MCP/agent-reporting tools and maps observed evidence into
 their published typed input schemas and canonical queues, leaving unsupported fields
 prepared. No existing converter or automatic consumption/export of the optional
@@ -219,6 +224,30 @@ parity, both fixtures, public-content checks and 346 links. Skill Creator passed
 existing approved Python/PyYAML environment; diff check passed. No dependency install or
 source fetch occurred. These results do not grant R5 or consumer acceptance.
 
-Checkpoint: branch `codex/app-user-testing-workflow`; R4 F1 correction validated; next:
-push a normal descendant to PR #9 for fresh R5 review. Keep Creator frozen and consumer
-acceptance, merge, installation, deployment and publishing held.
+## Accepted R5 and bounded ownership clarification
+
+Independent R5 passed exact `08f9c0d73d50e733473311ef7a56ad132230d4de`: 133 tests,
+41 frozen and 59 additional probes, build/verifier/skill checks. Its report SHA-256 is
+`b10a0114cc6069cf5f92aecc083e9fb215cd5e121c309ab0f0205b48bebefb50`.
+That acceptance remains attached to that head, preserved in history and a local backup.
+It granted no consumer, live, installation or merge authority.
+
+The owner's latest required clarification assigns primary audience-review/personality
+ownership to Content Creator Marketing MCP/process; Agent Reporting reuses the same
+canonical source for testing/intake. This is an active doc/contract correction, not a
+parked idea. Discover existing ICPs, audience evidence and Marketing Crosswalk. Logical
+ownership does not establish a generated live profile, canonical storage location or
+implemented adapter. Reports can retain versioned evidence snapshots without becoming
+a second mutable profile source. MCP extension routing is a technical integration detail,
+not a new owner framework decision or authorization to implement another Marketing server.
+
+Only workflow, template, skill entrypoint and this proposal change, plus regenerated
+packages. JSON/report shapes, validators and tests remain unchanged because this clarifies
+ownership without changing the data contract. Keep first-review evidence/hypotheses,
+fresh saved-persona contexts, optional QA overlays, retest versions, idea/proposal origin
+and approval distinctions, and capture/auth/data/claim/send/publication holds intact.
+
+Checkpoint: same branch/writer; shared ownership clarified. Build (58 outputs), 133 tests,
+verifier (346 links), skill validation and diff check passed; validators/tests unchanged.
+Next: push a normal descendant to PR #9 and return exact head/hashes for focused review.
+Private/runtime work stays parent-owned; no live actions, consumer refresh, merge or install.

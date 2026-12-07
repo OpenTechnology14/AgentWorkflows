@@ -14,6 +14,13 @@
 
 ## Initial audience review and saved persona provenance
 
+Primary logical owner: Content Creator Marketing MCP/process. Agent Reporting reuses the
+same canonical audience review/persona refs and versions for testing/intake. Discover
+existing ICPs and Marketing Crosswalk; canonical profile location/persistence integration
+is not yet implemented or verified by this contract. Record actual discovery/readback or
+prepared-only status. Evidence snapshots retain source ownership and do not create
+marketing/testing personality copies, another registry/server or an automatic adapter.
+
 - Audience/marketing review source ID/ref/version; first-review ref and history:
 - Marketing, walkthrough, feature outline, existing ICPs, market-audience evidence and
   Marketing Crosswalk: exact refs/versions, unavailable inputs and resulting limits:
