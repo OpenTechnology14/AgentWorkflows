@@ -3,6 +3,7 @@
 > **Status:** Maintained reusable procedure · Target-project rules retain authority
 
 
+- For app-user-testing and marketing claim evidence, use [app task testing](APP_USER_TESTING.md) and its report; preserve real UI, document and supplied-fixture boundaries.
 - Select checks from the actual change and target's required gates. Do not prescribe a full app build for every prose edit or invent commands that the project lacks.
 - Verify user outcomes, not only clicks or process exit. Cover success, denied/failure, cleanup, count boundaries and applicable concurrency/replay/recovery cases.
 - Use synthetic fixtures, isolated temporary storage and test-specific accounts/environments. Never silently touch production data, real resumes or paid APIs.

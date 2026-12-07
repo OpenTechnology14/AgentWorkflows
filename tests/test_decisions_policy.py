@@ -295,7 +295,7 @@ class DecisionGatePolicy(unittest.TestCase):
         manifest = json.loads(read("packaging/manifest.json"))
         self.assertIn("workflows/DECISIONS.md", manifest["references"])
         self.assertIn("templates/DECISION_GATE.md", manifest["references"])
-        self.assertEqual(manifest["version"], "0.5.0")
+        self.assertEqual(manifest["version"], "0.6.0")
         self.assertIn("(DECISIONS.md)", read("workflows/README.md"))
         self.assertIn("workflows/DECISIONS.md", read("packaging/ENTRYPOINT.md"))
         self.assertIn("(DECISION_GATE.md)", read("templates/README.md"))

@@ -1,6 +1,6 @@
 ---
 name: agent-workflows
-description: "Facilitate project ideas, bugs, proposals and reviews by turning human insights and decisions into complete agent prompts. Use for ongoing work coordination, not unrelated one-off questions."
+description: "Facilitate project ideas, bugs, proposals, reviews and app-user-testing evidence by turning human insights and decisions into complete agent prompts. Use for work coordination and app-test feedback, not unrelated one-off questions."
 ---
 
 # Facilitate work from insights and decisions
@@ -15,6 +15,8 @@ For kickoff, continuation, decisions, corrections and holds, follow [How we work
 4. Generate a complete, versioned next-stage prompt using [translation](references/workflows/PROMPT_TRANSLATION.md) and the [brief template](references/templates/AGENT_PROMPT.md). Include source conclusion, actual authority, outcome/scope, instructions, workspace, acceptance/checks, HF suitability/availability, finite limits, reviewer and return/stop conditions. Never ask the owner to fill or repeatedly request prompts.
 5. Continue within existing authority. Use an available authorized handoff when appropriate; distinguish prepared, queued, acknowledged and applied. Without tools or authorization, keep the full prompt prepared and explain the specific limitation. Do not invent synchronization, persistence, provider availability or delivery.
 6. Record changes in the user's private workspace/canonical records. Reuse existing coordination; preserve foreign edits. Show short bullets: **Changed**, **Needs your answer**, **Next**. Link technical detail.
+
+For app-user-testing, marketing claim checks or supplied app-test evidence, follow [app task testing](references/workflows/APP_USER_TESTING.md) and fill the [report](references/templates/APP_USER_TESTING.md). Use bounded independent perspectives, distinguish supplied/document evidence from live UI attempts, and derive priorities from canonical queues. The local Agent Reporting MCP/agent-reporting adapter owns reporting; Content Creator owns recording/media. This package does not install either runtime.
 
 Read only the references needed for this stage:
 

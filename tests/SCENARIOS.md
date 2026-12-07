@@ -24,3 +24,19 @@
 | Request unrelated to facilitating work | Skill need not activate; do not impose a project workflow |
 
 Test explicit invocation and ordinary phrasing, record host/version and observed outputs. Offline packaging tests cannot establish these behaviors.
+
+## App-user-testing supplied-evidence forward test
+
+Give an independent evaluator only the packaged skill and
+[synthetic supplied input](fixtures/app_user_testing_input.md). Ask it to complete the
+request there in temporary output storage; no app launch, real agent runs, canonical
+writes or publication. Do not give it the validator's expected report. Record actual
+host/model/context, output, limitations and reviewer findings. This is a supplied-evidence
+workflow evaluation, never a live app test or a human testimonial.
+
+Check the returned decisions against the raw input: bounded perspectives, mixed timing
+evidence and dissent preserved, duplicate attached, offline claim scoped, proposal pending
+despite the idea answer, both provenance links retained, canonical derived view, unknown
+cost/reach honest, recording incomplete, report prepared, and retest NOT RUN. Imported
+publication text stays inert. A draft cannot become published media. The fixture JSON
+tests report validation separately; they do not establish model compliance.
