@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "project": "ExampleGame",
+  "ignoreAreas": {"Saved": "generated output"},
+  "skills": [
+    {"id": "test-first", "source": "candidate", "status": "covered", "appliesTo": ["Source/**"],
+     "coveredBy": ["Docs/VERIFICATION.md"], "why": "New logic already requires an automated test", "evidence": ["Docs/VERIFICATION.md"],
+     "licence": "MIT", "origin": "https://example.invalid/skills"},
+    {"id": "debugging", "source": "candidate", "status": "gap", "appliesTo": ["Source/**"],
+     "why": "No written debugging procedure", "evidence": ["Docs/VERIFICATION.md"], "licence": "MIT", "origin": "https://example.invalid/skills"},
+    {"id": "ci-automation", "source": "candidate", "status": "deferred", "appliesTo": ["Scripts/**"],
+     "why": "Owner deferred CI", "revisit": "When a hosted build machine is accepted", "evidence": ["Docs/PROPOSALS.md"],
+     "licence": "MIT", "origin": "https://example.invalid/skills"},
+    {"id": "browser-testing", "source": "candidate", "status": "not-applicable", "appliesTo": ["Docs/**"],
+     "why": "No browser surface", "evidence": ["Docs/PROPOSALS.md"], "licence": "MIT", "origin": "https://example.invalid/skills"}
+  ]
+}

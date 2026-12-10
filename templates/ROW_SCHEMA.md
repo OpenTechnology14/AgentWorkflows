@@ -14,6 +14,9 @@ review_model:  <exact model or route ID>
 review_state:  not_started | in_review | approved | rejected
 blocks:        [<row-id>, ...]
 blocked_by:    [<row-id>, ...]
+priority:      P0 | P1 | P2 | P3                # human tasks only; see workflows/HUMAN_TASKS.md
+difficulty:    trivial | easy | medium | hard   # human tasks only
+needs:         decision | review | machine | editor | account
 in_flight_state:                              # mandatory while In Progress
   branch:           <branch name>
   step:             <current step> / <plan steps>
