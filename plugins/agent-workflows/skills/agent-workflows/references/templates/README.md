@@ -15,3 +15,5 @@ Use only the template needed for the current stage. The owner provides insights 
 - [Work row schema additions](ROW_SCHEMA.md)
 - Project log starter: a `project-log-starter/` directory ships with the repository copy of this library (not in installed packages); its content is summarized in the logs workflow
 - [Content controls adapter](CONTENT_ADAPTER.md)
+- [Human tasks](HUMAN_TASKS.md): a sorted view with priority and difficulty labels
+- [Skill gap map](SKILL_GAP_MAP.md): skills against one codebase, with evidence (example JSON in `skill-gap-map.json`)

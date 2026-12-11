@@ -16,6 +16,7 @@
     "workflows/DRIVE_REVIEW.md",
     "workflows/ENTRY_GATE.md",
     "workflows/HANDOFF_ON_LIMIT.md",
+    "workflows/HUMAN_TASKS.md",
     "workflows/HF_ROUTING.md",
     "workflows/IDEA_GENERATION.md",
     "workflows/IMPLEMENTATION.md",
@@ -29,6 +30,7 @@
     "workflows/README.md",
     "workflows/REVIEW_RELEASE.md",
     "workflows/SECURITY_DATA.md",
+    "workflows/SKILL_GAP_MAP.md",
     "workflows/STARTUP.md",
     "workflows/VERIFICATION.md",
     "workflows/WORKING_TOGETHER.md",
@@ -39,12 +41,14 @@
     "templates/DECISION.md",
     "templates/DECISION_GATE.md",
     "templates/DESIGN.md",
+    "templates/HUMAN_TASKS.md",
     "templates/INTAKE.md",
     "templates/PROJECT_ADAPTER.md",
     "templates/PROPOSAL.md",
     "templates/QUESTION.md",
     "templates/README.md",
     "templates/REVIEW.md",
-    "templates/ROW_SCHEMA.md"
+    "templates/ROW_SCHEMA.md",
+    "templates/SKILL_GAP_MAP.md"
   ]
 }
