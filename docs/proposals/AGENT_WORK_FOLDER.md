@@ -21,6 +21,7 @@ The owner asked to rebuild how projects record agent work so each project holds 
 
 - **One folder per project.** `agent-work/` holds `proposals.json`, `decisions.json` and `human-tasks.json`, plus a generated `README.md`. The proposal documents keep the prose; the files keep the state.
 - **One feature per proposal, in the requester's words.** Each row has a `feature` line: one sentence, at most 30 words, written from the request that asked for it, with no code, paths, ids or markup. An ambitious request is said plainly and marked `too_big`; the owner can approve it as it is or ask for a split. Existing proposals are brought in line too, from the requester's own words where a record exists; `feature_from` says whether a line is their wording (`request`) or a plain summary (`summary`).
+- **Two-part proposals.** Each proposal document opens with **For the owner** (the feature line in the owner's words, how ambitious it is, and whether the wording is theirs) and puts everything else under **Code notes for agents**.
 - **Priority alignment.** Each row has a priority, whether that priority is the agent's suggestion or the owner's choice, and a rank among proposals awaiting approval. The agent prepares a ranked list with plain feature lines and one-line reasons; only the owner's words approve, reorder or set a priority. Agents then take ready work by priority, then rank.
 - **Approval stays the owner's.** Approval for agent work is recorded with the date and the owner's own words, and a suggested priority never makes a proposal ready.
 

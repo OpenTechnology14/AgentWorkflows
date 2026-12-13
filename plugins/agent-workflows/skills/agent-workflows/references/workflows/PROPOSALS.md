@@ -3,8 +3,8 @@
 > **Status:** Maintained reusable procedure · Target-project rules retain authority
 
 
-- A proposal adds one small piece of functionality. Open it with one plain sentence saying what the feature does, in the words of the person who asked for it; that sentence is its `feature` line in the [agent work folder](AGENT_WORK.md#one-proposal-one-small-feature). An ambitious request is said plainly and marked as ambitious, not reworded to look small.
-- A proposal is an evidence-backed implementation contract, not a brainstorm. Start with templates/PROPOSAL.md, then adapt to the target project's exact SOP/template and registry fields.
+- A proposal adds one small piece of functionality and has two parts. **For the owner:** the plain feature line, in the words of the person who asked for it, and how ambitious it is; that is all the owner reads to approve it, and it is the `feature` line in the [agent work folder](AGENT_WORK.md#one-proposal-one-small-feature). **Code notes for agents:** everything below, on how to build it. An ambitious request is said plainly and marked ambitious, not reworded to look small.
+- The code notes are an evidence-backed implementation contract, not a brainstorm. Start with templates/PROPOSAL.md, then adapt to the target project's exact SOP/template and registry fields.
 - Read current instructions, relevant skills, code, types, tests and existing proposals before drafting. Prefer an existing canonical parent; do not approve a pending proposal by generating it.
 - State outcome, scope/non-goals, source intake, actual authority, assumptions, decisions and current evidence with revision/date.
 - Name exact files, stable symbols/headings, dependencies, intended changes, representative contracts/examples and rollback. Prose field lists are insufficient for typed data/template work.

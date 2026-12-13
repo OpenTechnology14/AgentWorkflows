@@ -25,7 +25,7 @@ Asked for: "a spinner on the checkout button while payment goes through". Good: 
 Too technical: "Adds a pending state to the checkout mutation hook."
 Ambitious, said plainly: "Rebuilds checkout with saved carts, coupons and a new payment page." Marked `too_big`.
 
-The design, scope and reasoning still live in the proposal document; the rule is about the line people read first. `feature_from` is optional; leave it out only on rows written before it existed.
+**Two parts.** Every proposal document has the same two parts. **For the owner** holds only the feature line, its ambition (small, or ambitious and why) and whether the wording is the owner's own or a plain summary; it is all the owner reads to approve it. **Code notes for agents** holds how to build it: scope, files, design, checks and decision reasoning, kept below and out of the owner's way. See the [proposal template](../templates/PROPOSAL.md). `feature_from` is optional; leave it out only on rows written before it existed.
 
 ## Priority alignment
 
