@@ -13,18 +13,19 @@
 
 ## One proposal, one small feature
 
-Every proposal adds one small piece of functionality. Its `feature` line says what that feature does, in the simplest words anyone could understand.
+Every proposal adds one small piece of functionality. Its `feature` line says what that feature does, in the words of the person who asked for it, so everyone shares one clear expectation of what is coming.
 
-- **One sentence.** At most 30 words, ending in a full stop. Say what someone can now do or see, not how it is built.
-- **Plain words.** No code, file paths, ids, product jargon or markup. If a person who has never seen the project would have to ask what a word means, use another word.
+- **Their words first.** Write the line from the request that asked for the feature, in the requester's own words. Keep the words they chose; fix only grammar and drop filler. Do not swap their words for technical ones, and do not narrow or widen what they asked for.
+- **One plain sentence.** At most 30 words, ending in a full stop. Say what someone can now do or see, not how it is built. No code, file paths, ids or markup.
+- **Ambitious is allowed, said plainly.** A big expectation is fine when that is what was asked for. Say it plainly, as it was asked, and mark it `"too_big": true`, so the approval list shows it as ambitious. An ambitious proposal takes longer; the owner decides whether to approve it as it is or split it.
 - **Same line everywhere.** The `feature` line is what the overview, the approval list and agents' prompts show. The proposal document can open with the same sentence; it never says something different.
-- **Too big means split.** When a proposal needs more than one sentence to say what it adds, or adds two things a person could use separately, it is too big. Mark it `"too_big": true`, and split it into proposals that each add one feature before anyone approves it. A proposal marked too big is never ready for agents.
+- **Existing proposals too.** Bring each existing proposal's line in line with this rule. Use the requester's own words where a record of the request exists, and set `"feature_from": "request"`. Where no record of their words can be found, write it as simply as you can and set `"feature_from": "summary"`, so everyone can see it is not their wording.
 
-Good: "Shows a spinner on the checkout button while the payment is going through."
+Asked for: "a spinner on the checkout button while payment goes through". Good: "Shows a spinner on the checkout button while the payment goes through."
 Too technical: "Adds a pending state to the checkout mutation hook."
-Too big: "Rebuilds checkout with saved carts, coupons and a new payment page."
+Ambitious, said plainly: "Rebuilds checkout with saved carts, coupons and a new payment page." Marked `too_big`.
 
-The design, scope and reasoning still live in the proposal document; the rule is about the line people read first.
+The design, scope and reasoning still live in the proposal document; the rule is about the line people read first. `feature_from` is optional; leave it out only on rows written before it existed.
 
 ## Priority alignment
 
@@ -35,7 +36,7 @@ A regular, short review where the owner sees every proposal that waits for appro
 **What the agent prepares.**
 
 1. Collect proposals that are not yet approved for agent work and not done, deferred or dropped (`agent_work.py summary` lists them as `awaiting_approval`).
-2. Check each one's `feature` line against the rule above, and mark any that are too big. A too-big proposal appears in the list with that note and a suggestion to split it, not a suggestion to approve it.
+2. Check each one's `feature` line against the rule above and the request it came from, and mark any that are ambitious. An ambitious proposal appears in the list with that note, so the owner can approve it as it is, knowing it takes longer, or ask for it to be split.
 3. Suggest a priority and a rank for each, and record them with `"priority_source": "suggested"`. Rank 1 is the one to approve first. Base the suggestion on what the owner has said matters, what each unblocks, and what is cheapest to prove; say the reason in one line in the list, not in the row.
 4. Show the owner one list: rank, the plain feature line, the suggested priority, the reason, and anything it needs first (an open decision or a human task). Keep it to the top ten, with a count of the rest.
 
@@ -63,7 +64,7 @@ A regular, short review where the owner sees every proposal that waits for appro
 - **Decision state:** open, answered, blocked, dropped. An answered gate carries the owner's answer and the date.
 - **Human task state:** open, done, dropped.
 
-A proposal is **ready for agents** when it is approved for agent work, its status is approved or in_progress, it is not marked too big, none of its decisions is open or blocked, and nothing named in `blocked_by` is still open.
+A proposal is **ready for agents** when it is approved for agent work, its status is approved or in_progress, none of its decisions is open or blocked, and nothing named in `blocked_by` is still open.
 
 ## Checks
 

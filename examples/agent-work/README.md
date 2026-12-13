@@ -6,7 +6,7 @@ The three JSON files in this folder are the record. Edit them, then run `agent_w
 - Open proposals: 3
 - Ready for agents: 1
 - Awaiting approval: 2
-- Too big for one feature: 1
+- Ambitious (will take longer): 1
 - Open decisions: 1 (blocked: 0)
 - Open human tasks: 1
 
@@ -17,7 +17,7 @@ In rank order. A suggested priority is marked; the owner confirms or changes it.
 | Rank | ID | Feature | Priority | Note |
 |---|---|---|---|---|
 | 1 | P-002 | Keeps what is in your cart for when you come back later. | P2 (suggested) | - |
-| 2 | P-003 | Rebuilds checkout with saved carts, coupons and a new payment page. | P3 (suggested) | too big: split first |
+| 2 | P-003 | Rebuilds checkout with saved carts, coupons and a new payment page. | P3 (suggested) | ambitious: takes longer |
 
 ## Ready for agents
 

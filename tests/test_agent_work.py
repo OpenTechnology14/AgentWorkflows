@@ -62,14 +62,15 @@ class Rules(unittest.TestCase):
                      'Finishes AW-001 for carts.', 'Stores the cart_id in the browser.'):
             self.assertProblem(lambda d, t=text: proposal(d, 'P-002').update(feature=t), 'plain words')
 
-    def test_too_big_is_never_ready(self):
-        def approve_too_big(d):
-            p = proposal(d, 'P-001')
-            p['too_big'] = True
+    def test_feature_from_is_request_or_summary(self):
+        self.assertProblem(lambda d: proposal(d, 'P-002').update(feature_from='guess'), 'feature_from')
+
+    def test_owner_can_approve_an_ambitious_proposal(self):
         data = copy.deepcopy(example())
-        approve_too_big(data)
+        proposal(data, 'P-001')['too_big'] = True
         self.assertEqual(agent_work.check(data), [])
-        self.assertEqual(agent_work.summary(data)['agent_ready'], [])
+        self.assertEqual(agent_work.summary(data)['agent_ready'], ['P-001'])
+        self.assertEqual(agent_work.summary(data)['too_big'], ['P-001', 'P-003'])
 
     def test_owner_priority_needs_a_date(self):
         self.assertProblem(lambda d: proposal(d, 'P-002').update(priority_source='owner'), 'priority_set_on')

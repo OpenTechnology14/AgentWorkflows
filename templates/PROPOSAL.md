@@ -2,7 +2,7 @@
 
 > **Status:** Agent-filled template · Use the target project's SOP and canonical IDs
 
-**Feature:** one plain sentence, at most 30 words, saying what this adds in words anyone could understand. One proposal adds one small feature; split it if this needs more.
+**Feature:** one plain sentence, at most 30 words, saying what this adds, in the words of the person who asked for it. If the request is ambitious, say so plainly and mark it ambitious.
 
 ## 1. Outcome and authority
 

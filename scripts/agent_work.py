@@ -111,6 +111,15 @@ def _feature(value, where, problems):
         problems.append(f'{where}: feature must use plain words, with no code, paths, ids or markup')
 
 
+def _note(p):
+    notes = []
+    if p.get('too_big'):
+        notes.append('ambitious: takes longer')
+    if p.get('feature_from') == 'summary':
+        notes.append("summary: requester's words not found")
+    return '; '.join(notes) or '-'
+
+
 def awaiting_approval(proposals):
     """Proposals the owner has not yet approved for agent work, in rank order."""
     rows = [p for p in proposals
@@ -139,6 +148,8 @@ def check(data):
         if p.get('doc') is not None and not isinstance(p.get('doc'), str):
             problems.append(f'{w}: doc must be a path or null')
         _feature(p.get('feature'), w, problems)
+        if p.get('feature_from') not in (None, 'request', 'summary'):
+            problems.append(f'{w}: feature_from must be request, summary or left out')
         if not isinstance(p.get('too_big', False), bool):
             problems.append(f'{w}: too_big must be true or false')
         if p.get('priority') is not None and p.get('priority') not in PRIORITY:
@@ -225,7 +236,6 @@ def agent_ready(data):
     ready = []
     for p in proposals:
         if p.get('agent_work') and p.get('status') in ('approved', 'in_progress') \
-                and not p.get('too_big') \
                 and not open_decisions_for(p, decisions) \
                 and not [b for b in p.get('blocked_by', []) if b in open_ids]:
             ready.append(p)
@@ -272,7 +282,7 @@ def render(data):
            f"- Open proposals: {s['proposals_open']}",
            f"- Ready for agents: {len(s['agent_ready'])}",
            f"- Awaiting approval: {len(s['awaiting_approval'])}",
-           f"- Too big for one feature: {len(s['too_big'])}",
+           f"- Ambitious (will take longer): {len(s['too_big'])}",
            f"- Open decisions: {s['decisions_open']} (blocked: {s['decisions_blocked']})",
            f"- Open human tasks: {s['tasks_open']}", '']
     out += ['## Awaiting approval', '',
@@ -282,7 +292,7 @@ def render(data):
         out += ['| Rank | ID | Feature | Priority | Note |', '|---|---|---|---|---|']
         out += [f"| {_cell(p.get('rank'))} | {_cell(p['id'])} | {_cell(p.get('feature'))} | "
                 f"{_cell(p.get('priority'))}{' (suggested)' if p.get('priority') and p.get('priority_source', 'suggested') == 'suggested' else ''} | "
-                f"{'too big: split first' if p.get('too_big') else '-'} |" for p in queue]
+                f"{_note(p)} |" for p in queue]
     else:
         out.append('None.')
     out += ['', '## Ready for agents', '', 'In work order: priority, then rank.', '']

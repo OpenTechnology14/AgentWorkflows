@@ -8,6 +8,7 @@
       "title": "Checkout button gives feedback",
       "feature": "Shows a spinner on the checkout button while the payment is going through.",
       "too_big": false,
+      "feature_from": "request",
       "doc": "docs/proposals/P-001.md",
       "status": "approved",
       "agent_work": {
@@ -28,6 +29,7 @@
       "title": "Saved carts",
       "feature": "Keeps what is in your cart for when you come back later.",
       "too_big": false,
+      "feature_from": "request",
       "doc": "docs/proposals/P-002.md",
       "status": "proposed",
       "agent_work": null,
@@ -46,6 +48,7 @@
       "title": "Checkout rebuild",
       "feature": "Rebuilds checkout with saved carts, coupons and a new payment page.",
       "too_big": true,
+      "feature_from": "request",
       "doc": "docs/proposals/P-003.md",
       "status": "proposed",
       "agent_work": null,
