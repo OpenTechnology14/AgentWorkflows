@@ -2,6 +2,8 @@
 
 > **Status:** Agent-filled template · Use the target project's SOP and canonical IDs
 
+**Feature:** one plain sentence, at most 30 words, saying what this adds in words anyone could understand. One proposal adds one small feature; split it if this needs more.
+
 ## 1. Outcome and authority
 
 Source intake, canonical parent, actual approval/readiness, expected measurable result.

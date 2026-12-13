@@ -1,0 +1,10 @@
+{
+  "schema": "agent-work/1",
+  "project": "Example Shop",
+  "updated": "2026-01-15",
+  "tasks": [
+    {"id": "OP-001", "title": "Try the checkout button on a phone", "priority": "P1", "difficulty": "easy",
+     "needs": "A phone with the test build", "parent": "P-001", "start_here": true,
+     "done_evidence": "A screen recording of one purchase", "state": "open"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "agent-work/1",
+  "project": "Example Shop",
+  "updated": "2026-01-15",
+  "decisions": [
+    {"id": "P-002-D01", "proposal": "P-002", "question": "Should saved carts expire after thirty days?", "suggested": "Yes",
+     "state": "open", "answer": null, "answered_on": null, "reasoning": "docs/proposals/P-002.md#reasoning-for-p-002-d01", "blocks": ["P-002"]}
+  ]
+}

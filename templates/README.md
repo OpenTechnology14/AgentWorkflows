@@ -4,6 +4,7 @@ Use only the template needed for the current stage. The owner provides insights 
 
 - [Intake](INTAKE.md)
 - [Proposal](PROPOSAL.md)
+- [Agent work folder](AGENT_WORK.md): the three JSON files every project keeps
 - [Bug](BUG.md)
 - [Design](DESIGN.md)
 - [Decision gate](DECISION_GATE.md): both tiers of a decision, pre-structured
