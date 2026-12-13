@@ -2,6 +2,7 @@
 
 Read only the relevant stage; keep project rules authoritative.
 
+- [Agent work folder, one-feature proposals and priority alignment](AGENT_WORK.md)
 - [Audits](AUDITS.md)
 - [Best practices](BEST_PRACTICES.md)
 - [Bugs](BUGS.md)

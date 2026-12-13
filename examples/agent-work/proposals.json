@@ -1,0 +1,64 @@
+{
+  "schema": "agent-work/1",
+  "project": "Example Shop",
+  "updated": "2026-01-15",
+  "proposals": [
+    {
+      "id": "P-001",
+      "title": "Checkout button gives feedback",
+      "feature": "Shows a spinner on the checkout button while the payment is going through.",
+      "too_big": false,
+      "feature_from": "request",
+      "doc": "docs/proposals/P-001.md",
+      "status": "approved",
+      "agent_work": {
+        "approved": true,
+        "on": "2026-01-14",
+        "owner_words": "Go ahead with the checkout button."
+      },
+      "priority": "P1",
+      "priority_source": "owner",
+      "priority_set_on": "2026-01-14",
+      "rank": null,
+      "decisions": [],
+      "blocked_by": [],
+      "updated": "2026-01-14"
+    },
+    {
+      "id": "P-002",
+      "title": "Saved carts",
+      "feature": "Keeps what is in your cart for when you come back later.",
+      "too_big": false,
+      "feature_from": "request",
+      "doc": "docs/proposals/P-002.md",
+      "status": "proposed",
+      "agent_work": null,
+      "priority": "P2",
+      "priority_source": "suggested",
+      "priority_set_on": null,
+      "rank": 1,
+      "decisions": [
+        "P-002-D01"
+      ],
+      "blocked_by": [],
+      "updated": "2026-01-15"
+    },
+    {
+      "id": "P-003",
+      "title": "Checkout rebuild",
+      "feature": "Rebuilds checkout with saved carts, coupons and a new payment page.",
+      "too_big": true,
+      "feature_from": "request",
+      "doc": "docs/proposals/P-003.md",
+      "status": "proposed",
+      "agent_work": null,
+      "priority": "P3",
+      "priority_source": "suggested",
+      "priority_set_on": null,
+      "rank": 2,
+      "decisions": [],
+      "blocked_by": [],
+      "updated": "2026-01-15"
+    }
+  ]
+}
